@@ -1,0 +1,610 @@
+/* ==========================================================================
+   AGAR MUDAH DESIGN / GANTI BACKGROUND, CUKUP UBAH NILAI DI BAWAH INI:
+   ========================================================================== */
+:root {
+    /* 1. Pengaturan Utama Latar Belakang (Background) */
+    --bg-color-main: #f0f7ff;                                      /* Warna dasar background */
+    --bg-pattern-dot: #e0e0ff;                                     /* Warna bintik-bintik (dots) */
+    --bg-image-setup: url('tema2.jpg'); radial-gradient(var(--bg-pattern-dot) 2px, transparent 2px), 
+                      radial-gradient(var(--bg-pattern-dot) 2px, var(--bg-color-main) 2px);
+                                   /* Ukuran kerapatan pola background */
+
+    /* 2. Pengaturan Warna Tema Komponen (Opsional jika ingin disesuaikan) */
+    --color-text-main: #2d3748;
+    --color-primary: #4c6ef5;
+    --color-primary-hover: #629fe5;
+    --color-primary-shadow: #364fc7;
+    --color-secondary: #228be6;
+}
+
+/* ==========================================
+   1. BASE SETUP & BACKGROUND TEMA KARTUN 
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #f0f7ff;
+    
+    /* 1. Masukkan gambar Anda (pastikan nama file sudah sesuai, misal: websitee.jpg) */
+    background-image: url('tema2.jpg'); 
+    
+    /* 2. MATIKAN EFEK GRID / PENGULANGAN GAMBAR */
+    background-repeat: no-repeat;    /* Mencegah gambar mengulang seperti ubin/grid */
+    
+    /* 3. PAKSA GAMBAR MEMENUHI LAYAR SECARA UTUH */
+    background-size: cover;          /* Meng stretch gambar secara proporsional mengikuti ukuran layar */
+    background-position: center;     /* Posisi gambar selalu tepat di tengah */
+    background-attachment: fixed;    /* Background mengunci rapi saat di-scroll */
+    
+    /* 4. Pengaturan layout bawaan (Jangan dihapus agar tampilan tidak berantakan) */
+    color: #2d3748;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Doodle / Elemen Hiasan Matematika */
+.calculus-bg-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    overflow: hidden;
+    user-select: none;
+}
+
+.math-sym { 
+    position: absolute; 
+    padding: 10px 15px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 3px dashed #cbd5e1;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.05);
+}
+
+.sym-1 { top: 15%; left: 5%; font-size: 3rem; color: #ff6b6b; transform: rotate(-12deg); }
+.sym-2 { top: 70%; left: 4%; font-size: 2.2rem; color: #4dadf7; transform: rotate(15deg); }
+.sym-3 { top: 20%; right: 5%; font-size: 2.5rem; color: #51cf66; transform: rotate(10deg); }
+.sym-4 { bottom: 12%; right: 8%; font-size: 2.8rem; color: #fcc419; transform: rotate(-8deg); }
+.sym-5 { top: 48%; left: 45%; font-size: 2rem; color: #cc5de8; transform: rotate(5deg); }
+
+/* ==========================================
+   2. HEADER & NAVIGATION 
+   ========================================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 4px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.logo-area img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.logo-text {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--color-primary);
+    letter-spacing: 0.5px;
+}
+
+.nav-glass {
+    background: #f1f3f5;
+    padding: 0.4rem;
+    border-radius: 20px;
+    display: flex;
+    gap: 8px;
+    border: 2px solid #e9ecef;
+}
+
+.tab-trigger {
+    background: transparent;
+    border: none;
+    color: #495057;
+    padding: 0.6rem 1.5rem;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: all 0.2s ease;
+}
+
+.tab-trigger:hover:not(.locked) {
+    color: var(--color-secondary);
+    background: rgba(34, 139, 230, 0.1);
+}
+
+.tab-trigger.active {
+    background: var(--color-primary);
+    color: #ffffff;
+    box-shadow: 0 4px 0px var(--color-primary-shadow);
+    transform: translateY(-2px);
+}
+
+.tab-trigger.locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: #e9ecef;
+}
+
+/* ==========================================
+   3. MAIN WORKSPACE & TAB VIEW
+   ========================================== */
+main {
+    flex: 1;
+    max-width: 1000px;
+    width: 100%;
+    margin: 2.5rem auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tab-view {
+    display: none;
+    width: 100%;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.tab-view.active {
+    display: block;
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ==========================================
+   4. KARTUN CARD COMPONENTS & TYPOGRAPHY
+   ========================================== */
+.materi-card {
+    padding: 2.5rem;
+    
+    /* GANTI TIGA BARIS DI BAWAH INI JADI BENING */
+    background: transparent;      /* Menghapus warna putih menjadi bening */
+    border: none;                 /* Menghapus garis tepi */
+    box-shadow: none;             /* Menghapus bayangan kotak */
+}
+
+.materi-card h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-text-main);
+    border-bottom: 4px dashed #e4d49c;
+    padding-bottom: 0.5rem;
+}
+
+.materi-card-intro {
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.materi-section {
+    margin-bottom: 2.2rem;
+}
+
+.materi-section h3 {
+    color: var(--color-secondary);
+    font-family: 'Fredoka', sans-serif;
+    margin-bottom: 0.8rem;
+    font-size: 1.35rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.materi-section p, .materi-section ul {
+    color: #495057;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 0.8rem;
+}
+
+/* Kotak Contoh Soal Terintegrasi */
+.contoh-soal-box {
+    background: #fff9db;
+    border: 3px solid #f5bf5b;
+    border-radius: 18px;
+    padding: 1.2rem;
+    margin: 1rem 0;
+    box-shadow: 4px 4px 0px #f59f00;
+}
+
+.contoh-soal-box h4 {
+    font-family: 'Fredoka', sans-serif;
+    color: #f59f00;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.contoh-soal-box .jawaban {
+    background: #ffffff;
+    border: 2px dashed #e4d49c;
+    padding: 0.8rem;
+    border-radius: 10px;
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+}
+
+.custom-list li {
+    list-style: none;
+    position: relative;
+    padding-left: 1.8rem;
+    margin-bottom: 0.6rem;
+}
+
+.custom-list li::before {
+    content: '✏️';
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: 1rem;
+}
+
+.code-math {
+    background: #e8f7ff;
+    border: 2px solid #339af0;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-family: monospace;
+    font-weight: bold;
+    color: #1c7ed6;
+}
+
+.code-math-large {
+    font-size: 1.15rem;
+    padding: 0.4rem 0.8rem;
+    display: inline-block;
+}
+
+.text-center {
+    margin: 1rem 0;
+    text-align: center;
+}
+
+/* Home Card Khusus */
+/* 1. Atur bagian area utama (main) agar menjadi penengah */
+main {
+    flex: 1;
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;               /* Memastikan area kerja berada di tengah halaman */
+    padding: 0 2rem;
+    
+    /* UBAH / TAMBAHKAN KODE DI BAWAH INI */
+    display: flex;                
+    justify-content: center;      /* Menyelaraskan konten secara horizontal (Kiri-Kanan) */
+    align-items: center;          /* Menyelaraskan konten secara vertikal (Atas-Bawah) */
+    min-height: 70vh;             /* Memberikan ruang tinggi agar posisi tengahnya pas */
+}
+
+/* 2. Pastikan teks di dalam kontainer showcase juga rapi di tengah */
+.showcase-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;          /* Memaksa semua elemen di dalamnya (badge, h1, tombol) ke tengah */
+    justify-content: center;
+    gap: 1.5rem;
+    text-align: center;           /* Membuat baris teks rata tengah */
+    padding: 2rem;
+    background: transparent;      
+    border: none;                 
+    box-shadow: none;             
+    width: 100%;                  /* Memastikan kontainer mengambil lebar penuh area main */
+}
+
+.fase-badge {
+    background: #faebeb;
+    border: 3px solid #537ff8;
+    color: #1d308d;
+    padding: 0.4rem 1.4rem;
+    border-radius: 50px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.showcase-grid h1 {
+    font-size: 3.5rem;
+    font-family: 'Fredoka', sans-serif;
+    color: var(--color-text-main);
+}
+
+.title-divider {
+    width: 150px;
+    height: 8px;
+    background-color: #e4d49c;
+    border: 2px solid var(--color-text-main);
+    border-radius: 10px;
+}
+
+.btn-mulai {
+    background: #6069ebe9;
+    color: #ffffff;
+    border: 3px solid var(--color-text-main);
+    padding: 1rem 3.5rem;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 6px 0px var(--color-text-main);
+    transition: all 0.1s ease;
+}
+
+.btn-mulai:hover {
+    transform: translateY(2px);
+    box-shadow: 0 4px 0px var(--color-text-main);
+    background: var(--color-primary-hover);
+}
+
+.btn-mulai:active {
+    transform: translateY(6px);
+    box-shadow: 0 0px 0px var(--color-text-main);
+}
+
+/* ==========================================
+   5. KOMPONEN LATIHAN SOAL (QUIZ KARTUN)
+   ========================================== */
+.quiz-item {
+    background: #f8f9fa;
+    border: 3px solid var(--color-text-main);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 4px 4px 0px var(--color-text-main);
+}
+
+.quiz-question {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem;
+    color: var(--color-text-main);
+    line-height: 1.6;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 1.2rem;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 2px solid #e9ecef;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.option-label:hover {
+    background: #e8f4fd;
+    border-color: #339af0;
+}
+
+.option-label input[type="radio"] {
+    accent-color: var(--color-primary);
+    transform: scale(1.2);
+}
+
+.btn-cek {
+    background: #fab005;
+    color: var(--color-text-main);
+    border: 3px solid var(--color-text-main);
+    padding: 0.6rem 1.8rem;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 0px var(--color-text-main);
+    transition: all 0.1s ease;
+}
+
+.btn-cek:active {
+    transform: translateY(4px);
+    box-shadow: 0 0px 0px var(--color-text-main);
+}
+
+.quiz-result {
+    margin-top: 1rem;
+    font-weight: 600;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    display: none;
+    line-height: 1.5;
+}
+
+.quiz-result.correct {
+    display: block;
+    background: #d3f9d8;
+    color: #2b8a3e;
+    border: 2px solid #2b8a3e;
+}
+
+.quiz-result.wrong {
+    display: block;
+    background: #ffe3e3;
+    color: #c92a2a;
+    border: 2px solid #c92a2a;
+}
+
+/* ==========================================
+   6. PROFILE LAYOUT (POP-ART)
+   ========================================== */
+.profile-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    background: #ffffff;
+    border: 4px solid var(--color-text-main);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 8px 8px 0px var(--color-primary);
+}
+
+.profile-avatar-side {
+    background: #d6e2f7;
+    border-right: 4px solid var(--color-text-main);
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.avatar-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 4px solid var(--color-text-main);
+    box-shadow: 4px 4px 0px var(--color-text-main);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    background: #ffffff;
+}
+
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-avatar-side h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.5rem;
+    color: var(--color-text-main);
+}
+
+.badge {
+    background: var(--color-primary);
+    color: #ffffff;
+    padding: 0.4rem 1.2rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-family: 'Fredoka', sans-serif;
+    text-transform: uppercase;
+    font-weight: 600;
+    border: 2px solid var(--color-text-main);
+    margin-top: 0.5rem;
+}
+
+.profile-data-side {
+    padding: 3rem;
+    background: #ffffff;
+}
+
+.meta-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.meta-item {
+    padding-left: 1rem;
+    border-left: 4px solid #fdcc9d;
+}
+
+.meta-label {
+    font-size: 0.8rem;
+    color: #868e96;
+    text-transform: uppercase;
+    font-family: 'Fredoka', sans-serif;
+    margin-bottom: 0.2rem;
+}
+
+.meta-value {
+    font-size: 1.05rem;
+    color: var(--color-text-main);
+    font-weight: 600;
+}
+
+.full-width { 
+    grid-column: span 2; 
+}
+
+/* ==========================================
+   7. RESPONSIVE DESIGN & FOOTER
+   ========================================== */
+@media (max-width: 992px) {
+    header {
+        padding: 1.5rem;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    .nav-glass {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .tab-trigger {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 0.55rem 0.8rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    main { padding: 0 1rem; }
+    .showcase-grid h1 { font-size: 2.5rem; }
+    .profile-wrapper { grid-template-columns: 1fr; }
+    .profile-avatar-side { border-right: none; border-bottom: 4px solid var(--color-text-main); }
+    .profile-data-side { padding: 2rem 1.5rem; }
+    .meta-group { grid-template-columns: 1fr; }
+    .full-width { grid-column: span 1; }
+    .materi-card { padding: 1.8rem 1.2rem; }
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.9rem;
+    color: #7048e8;
+    background: #e5dbff;
+    border-top: 4px solid var(--color-text-main);
+    margin-top: auto;
+}

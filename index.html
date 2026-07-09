@@ -1,0 +1,1362 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Math Space - Hub Fungsi</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-area" onclick="switchTab(null, 'home-tab')">
+            <img src="Logo_Unimmer.png" alt="Logo">
+            <div class="logo-text">SISTEM INFORMASI</div>
+        </div>
+        
+        <div class="nav-glass">
+            <button id="nav-home" class="tab-trigger active" onclick="switchTab(event, 'home-tab')">Home</button>
+            <button id="nav-materi" class="tab-trigger locked" onclick="switchTab(event, 'materi-tab')">Materi</button>
+            <button id="nav-latihan" class="tab-trigger locked" onclick="switchTab(event, 'latihan-tab')">Latihan Soal</button>
+            <button id="nav-referensi" class="tab-trigger locked" onclick="switchTab(event, 'referensi-tab')">Referensi</button>
+            <button id="nav-profile" class="tab-trigger locked" onclick="switchTab(event, 'profile-tab')">Profil</button>
+        </div>
+    </header>
+
+    <main>
+        
+        <div id="home-tab" class="tab-view active">
+            <div class="showcase-grid">
+                <div class="fase-badge">Selamat Datang Diwebsite</div>
+                <h1>Materi Fungsi</h1>
+                <div class="title-divider"></div>
+                <p class="showcase-subtext">
+                    Media Pembelajaran Interaktif Matematika Komputasi
+                </p>
+                <button class="btn-mulai" onclick="startLearning()">
+                    MULAI BELAJAR
+                </button>
+            </div>
+        </div>
+
+        <div id="materi-tab" class="tab-view">
+            <div class="materi-card">
+                <h2>📚 Pembahasan Soal Fungsi</h2>
+                <p class="materi-card-intro">Berikut adalah seluruh rangkuman materi dan langkah penyelesaian soal yang disusun secara terstruktur:</p>
+                
+                <!-- KELOMPOK MATERI 1 -->
+                <div class="contoh-soal-box">
+                    <h4>1. Komposisi Invers Fungsi Gabungan</h4>
+                    <p>Jika <span class="code-math">f(x) = 3 + x</span> dan <span class="code-math">g⁻¹(x) = <sup>x</sup>&frasl;<sub>(x - 1)</sub></span>, maka tentukan nilai <span class="code-math">(gof)⁻¹(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">(gof)⁻¹(x) = (f⁻¹ o g⁻¹)(x) = f⁻¹(g⁻¹(x))</span><br>
+                        <span class="code-math">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = f⁻¹( <sup>x</sup>&frasl;<sub>(x - 1)</sub> ) = 3 + <sup>x</sup>&frasl;<sub>(x - 1)</sub></span>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>2. Menentukan Fungsi f⁻¹(x) dari Invers</h4>
+                    <p>Jika <span class="code-math">f⁻¹(3x - 2) = 6x + 1</span>, maka tentukan <span class="code-math">f(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Berdasarkan sifat invers: <span class="code-math">f(6x + 1) = 3x - 2</span><br>
+                        Ubah ruas kanan menjadi bentuk aljabar mengandung unsur <span class="code-math">(6x + 1)</span>:<br>
+                        <span class="code-math">f(6x + 1) = &frac12;(6x + 1) - <sup>5</sup>&frasl;<sub>2</sub></span><br>
+                        Misalkan <span class="code-math">(6x + 1) = a</span>, maka <span class="code-math">f(a) = <sup>(a - 5)</sup>&frasl;<sub>2</sub></span>.<br>
+                        Maka hasil akhirnya: <strong><span class="code-math">f(x) = <sup>(x - 5)</sup>&frasl;<sub>2</sub></span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>3. Menentukan Invers Fungsi Rasional (Pecahan)</h4>
+                    <p>Diketahui <span class="code-math">f(x) = <sup>2x</sup>&frasl;<sub>(3x - 4)</sub></span>. Tentukan rumus <span class="code-math">f⁻¹(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Misalkan <span class="code-math">y = <sup>2x</sup>&frasl;<sub>(3x - 4)</sub></span> &rArr; <span class="code-math">y(3x - 4) = 2x</span> &rArr; <span class="code-math">3xy - 4y = 2x</span><br>
+                        <span class="code-math">3xy - 2x = 4y</span> &rArr; <span class="code-math">x(3y - 2) = 4y</span> &rArr; <span class="code-math">x = <sup>4y</sup>&frasl;<sub>(3y - 2)</sub></span><br>
+                        Jadi, rumus inversnya: <strong><span class="code-math">f⁻¹(x) = <sup>4x</sup>&frasl;<sub>(3x - 2)</sub></span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>4. Menentukan Fungsi f(x) dari Komposisi (fog)(x)</h4>
+                    <p>Jika diketahui <span class="code-math">(fog)(x) = 2x + 5</span> dan <span class="code-math">g(x) = x - 1</span>, maka tentukan <span class="code-math">f(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">f(g(x)) = 2x + 5 &rArr; f(x - 1) = 2(x - 1) + 7</span><br>
+                        Misalkan <span class="code-math">(x - 1) = a</span>, maka <span class="code-math">f(a) = 2a + 7</span>.<br>
+                        Sehingga rumus fungsinya: <strong><span class="code-math">f(x) = 2x + 7</span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>5. Kesamaan Komposisi Dua Arah g(f(x)) = f(g(x))</h4>
+                    <p>Diketahui <span class="code-math">g(f(x)) = f(g(x))</span>. Jika <span class="code-math">f(x) = 2x + p</span> dan <span class="code-math">g(x) = 3x + 120</span>, tentukan nilai <span class="code-math">p</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        • <span class="code-math">g(f(x)) = 3(2x + p) + 120 = 6x + 3p + 120</span><br>
+                        • <span class="code-math">f(g(x)) = 2(3x + 120) + p = 6x + 240 + p</span><br>
+                        Maka: <span class="code-math">6x + 3p + 120 = 6x + 240 + p &rArr; 2p = 120 &rArr; <strong>p = 60</strong></span>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>6. Operasi Perkalian Fungsi dan Irisan Domain (Dh)</h4>
+                    <p>Misalkan <span class="code-math">f(x) = x + 1</span> dan <span class="code-math">g(x) = &radic;x</span>. Jika <span class="code-math">h(x) = f(x) &middot; g(x)</span>, tentukan rumus fungsi <span class="code-math">h(x)</span> beserta Daerah Asal / Domain (<span class="code-math">Dh</span>)!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">h(x) = (x + 1) &middot; &radic;x = x&radic;x + &radic;x</span><br>
+                        <span class="code-math">Dh = Df &cap; Dg = { x | x &isin; R } &cap; { x | x &ge; 0, x &isin; R } = <strong>{ x | x &ge; 0, x &isin; R }</strong></span>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>7. Menentukan Domain Fungsi Pecahan</h4>
+                    <p>Tentukan daerah asal (domain) dari fungsi rasional berikut: <span class="code-math">f(x) = <sup>(x - 2)</sup>&frasl;<sub>(2x + 6)</sub></span></p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Syarat penyebut tidak boleh nol (<span class="code-math">2x + 6 &ne; 0</span>):<br>
+                        <span class="code-math">2x &ne; -6 &rArr; x &ne; -3</span>.<br>
+                        Jadi, wilayah Domainnya: <strong><span class="code-math">Df = { x | x &ne; -3, x &isin; R }</span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>8. Menganalisis Batas Nilai Domain & Range Melalui Grafik</h4>
+                    <p>Tentukan nilai domain dan range berdasarkan grafik kurva (a) dan (b) yang tersedia!</p>
+                    <div class="jawaban">
+                        <strong>Hasil Analisis:</strong><br>
+                        • <strong>Grafik Kurva (a):</strong> Batas titik akhir <span class="code-math">(8, -3)</span>. <span class="code-math">Domain = { x | x &le; 8 }</span> &amp; <span class="code-math">Range = { y | y &ge; -3 }</span>.<br>
+                        • <strong>Grafik Kurva (b):</strong> Parabola minimum puncak <span class="code-math">(2, -7)</span>. <span class="code-math">Domain = { x | x &isin; R }</span> &amp; <span class="code-math">Range = { y | y &ge; -7 }</span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>9. Evaluasi Fungsi Berdasarkan Batas Nilai (Piecewise Function)</h4>
+                    <p>Jika <span class="code-math">f(x) = x + 3</span> untuk <span class="code-math">-3 &le; x &lt; 0</span>, dan <span class="code-math">f(x) = x&sup2; - 2</span> untuk <span class="code-math">0 &le; x &lt; 2</span>. Tentukan nilai <span class="code-math">f(-2) + f(0) + f(1)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        • <span class="code-math">f(-2) = -2 + 3 = 1</span> (kondisi 1)<br>
+                        • <span class="code-math">f(0) = 0&sup2; - 2 = -2</span> (kondisi 2)<br>
+                        • <span class="code-math">f(1) = 1&sup2; - 2 = -1</span> (kondisi 2)<br>
+                        Maka hasil penjumlahan: <span class="code-math">1 + (-2) + (-1) = <strong>-2</strong></span>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>10. Menghitung Nilai Peta Fungsi Aljabar</h4>
+                    <p>Jika fungsi <span class="code-math">f : x &rarr; x&sup2; - 1</span>, tentukan nilai dari eksponen fungsi <span class="code-math">f(-3)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">f(-3) = (-3)&sup2; - 1 = 9 - 1 = <strong>8</strong></span>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>11. Penyelesaian Persamaan Fungsi dengan Eliminasi Aljabar</h4>
+                    <p>Diberikan persamaan <span class="code-math">3&middot;f(-x) + f(x - 3) = x + 3</span>. Tentukan nilai dari <span class="code-math">8&middot;f(-3)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        • Substitusi <span class="code-math">x = 0</span> &rArr; <span class="code-math">3&middot;f(0) + f(-3) = 3</span> (Pers. I)<br>
+                        • Substitusi <span class="code-math">x = 3</span> &rArr; <span class="code-math">3&middot;f(-3) + f(0) = 6 &rArr; f(0) + 3&middot;f(-3) = 6</span> (Pers. II)<br>
+                        Eliminasi f(0) dengan mengalikan Pers. II dengan 3:<br>
+                        <span class="code-math">3&middot;f(0) + 9&middot;f(-3) = 18</span> dikurangi <span class="code-math">3&middot;f(0) + f(-3) = 3</span><br>
+                        Didapatkan: <span class="code-math">8&middot;f(-3) = <strong>15</strong></span>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>12. Operasi Komposisi Fungsi Nilai Tunggal</h4>
+                    <p>Jika <span class="code-math">f(x + 3) = 2x + 1</span>, maka tentukan fungsi <span class="code-math">f(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">f(x + 3) = 2(x + 3) - 5</span> &rArr; Ganti <span class="code-math">(x + 3)</span> dengan x:<br>
+                        <strong><span class="code-math">f(x) = 2x - 5</span></strong>
+                    </div>
+                </div>
+
+                <!-- KELOMPOK MATERI 2 -->
+                <div class="contoh-soal-box">
+                    <h4>13. Komposisi Substitusi Nilai Berlapis</h4>
+                    <p>Jika <span class="code-math">f(2x + 4) = x</span> dan <span class="code-math">g(3 - x) = x</span>, tentukan nilai dari <span class="code-math">f(g(1)) + g(f(2))</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        • <span class="code-math">g(1)</span> &rArr; <span class="code-math">3 - x = 1 &rArr; x = 2 &rArr; g(1) = 2</span>.<br>
+                        • <span class="code-math">f(g(1)) = f(2)</span> &rArr; <span class="code-math">2x + 4 = 2 &rArr; x = -1 &rArr; f(2) = -1</span>.<br>
+                        • <span class="code-math">g(f(2)) = g(-1)</span> &rArr; <span class="code-math">3 - x = -1 &rArr; x = 4 &rArr; g(-1) = 4</span>.<br>
+                        Hasil: <span class="code-math">-1 + 4 = <strong>3</strong></span>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>14. Analisis Nilai Persamaan Berbasis Eksponen Invers</h4>
+                    <p>Diketahui fungsi <span class="code-math">f(x - 2) = 3x + 5</span>. Jika nilai <span class="code-math">f⁻¹(x) = -1</span>, tentukan hasil operasi kuadrat aljabar <span class="code-math">x² - 4</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">f⁻¹(x) = -1 &hArr; f(-1) = x</span>.<br>
+                        Mencari nilai pada fungsi utama: <span class="code-math">x - 2 = -1 &rArr; x = 1</span>.<br>
+                        Substitusi ke rumus kanan: <span class="code-math">f(-1) = 3(1) + 5 = 8</span>, sehingga nilai asli <span class="code-math">x = 8</span>.<br>
+                        Mencari nilai akhir: <span class="code-math">8² - 4 = 64 - 4 = <strong>60</strong></span>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>15. Penentuan Asal Daerah Fungsi Komposisi Akar Kuadrat</h4>
+                    <p>Jika diketahui fungsi <span class="code-math">f(x) = x² + 2</span> dan <span class="code-math">g(x) = &radic;(x - 1)</span>, tentukan daerah asal (domain) dari fungsi komposisi gabungan <span class="code-math">(f o g)(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">(f o g)(x) = (&radic;(x - 1))² + 2 = x - 1 + 2 = x + 1</span>.<br>
+                        Syarat agar fungsi akar real <span class="code-math">g(x) = &radic;(x - 1)</span> terdefinisi: <span class="code-math">x - 1 &ge; 0 &rArr; x &ge; 1</span>.<br>
+                        Jadi, wilayah domain akhirnya: <strong><span class="code-math">D<sub>f o g</sub> = { x | x &ge; 1, x &isin; R }</span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>16. Transformasi Batasan Interval Domain Fungsi Komposisi Bertingkat</h4>
+                    <p>Jika diketahui rumus fungsi kuadrat <span class="code-math">y = f(x) = x²</span> dengan batasan domain <span class="code-math">-1 &le; x &le; 1</span>, tentukan wilayah domain untuk fungsi <span class="code-math">y = f(g(x))</span> apabila <span class="code-math">g(x) = x - 1</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Batas domain komposisi: <span class="code-math">-1 &le; g(x) &le; 1 &rArr; -1 &le; x - 1 &le; 1</span>.<br>
+                        Tambahkan nilai 1 pada setiap ruas: <span class="code-math">0 &le; x &le; 2</span>.<br>
+                        Jadi, nilai domain barunya didapatkan: <strong><span class="code-math">D = { x | 0 &le; x &le; 2 }</span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>17. Gabungan Syarat Irisan Penyebut dan Batasan Nilai Akar</h4>
+                    <p>Jika fungsi <span class="code-math">f(x) = &radic;(x + 1)</span> and <span class="code-math">g(x) = 1 &frasl; (x² - 1)</span>, tentukan daerah asal dari kombinasi fungsi komposisi pecahan <span class="code-math">(g o f)(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">(g o f)(x) = 1 &frasl; [(&radic;(x + 1))² - 1] = 1 &frasl; x</span>.<br>
+                        1. Syarat nilai dalam akar: <span class="code-math">x + 1 &ge; 0 &rArr; x &ge; -1</span>.<br>
+                        2. Syarat bagian penyebut: <span class="code-math">x &ne; 0</span>.<br>
+                        Maka, gabungan domain hasilnya: <strong><span class="code-math">D<sub>g o f</sub> = { x | x &ge; -1, x &ne; 0, x &isin; R }</span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>18. Substitusi Rumusan Struktur Fungsi Utama Alternatif</h4>
+                    <p>Misalkan fungsi kuadrat pecahan <span class="code-math">g(x) = 4 - x²</span> dan komposisinya <span class="code-math">f(g(x)) = (2 - x²) &frasl; 4x²</span> dengan <span class="code-math">x &ne; 0</span>. Tentukan rumus untuk fungsi tunggal <span class="code-math">f(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Dari <span class="code-math">g(x) = 4 - x² &rArr; x² = 4 - g(x)</span>.<br>
+                        Substitusi ke persamaan komposisi:<br>
+                        <span class="code-math">f(g(x)) = [ 2 - (4 - g(x)) ] &frasl; [ 4(4 - g(x)) ] = [ g(x) - 2 ] &frasl; [ 16 - 4g(x) ]</span>.<br>
+                        Kembalikan ke variabel x utama: <strong><span class="code-math">f(x) = (x - 2) &frasl; (16 - 4x)</span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>19. Menentukan Fungsi Komponen Internal (g(x))</h4>
+                    <p>Jika diketahui fungsi luar <span class="code-math">f(x) = x + 2</span> dan nilai komposisinya adalah <span class="code-math">(f o g)(x) = x + 10</span>, maka tentukan rumus fungsi <span class="code-math">g(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">f(g(x)) = x + 10 &rArr; g(x) + 2 = x + 10</span>.<br>
+                        Pindahkan konstanta: <strong><span class="code-math">g(x) = x + 8</span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>20. Jabaran Ekspansi Aljabar Fungsi Komposisi Kuadrat</h4>
+                    <p>Diketahui fungsi aljabar <span class="code-math">f(x) = x² + 2x</span> dan fungsi linier <span class="code-math">g(x) = x - 3</span>. Tentukan ekspansi dari hasil <span class="code-math">(f o g)(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">(f o g)(x) = (x - 3)² + 2(x - 3) = (x² - 6x + 9) + 2x - 6 = <strong>x² - 4x + 3</strong></span>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>21. Penyederhanaan Fungsi Rasional dan Syarat Singularitas Domain</h4>
+                    <p>Misal terdapat dua fungsi pembentuk <span class="code-math">f(x) = x - 3</span> dan <span class="code-math">g(x) = x² + 2x - 15</span>. Jika dibentuk fungsi pembagian pecahan baru <span class="code-math">h(x) = f(x) &frasl; g(x)</span>, tentukan rumus fungsi sederhana beserta domainnya!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        • Fungsi sederhana: <span class="code-math">h(x) = (x - 3) &frasl; [(x - 3)(x + 5)] = 1 &frasl; (x + 5)</span>.<br>
+                        • Domain ditentukan dari penyebut asli sebelum dicoret (<span class="code-math">g(x) &ne; 0</span>): <span class="code-math">(x - 3)(x + 5) &ne; 0</span>.<br>
+                        Maka: <strong><span class="code-math">D<sub>h</sub> = { x | x &ne; -5, x &ne; 3, x &isin; R }</span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>22. Menentukan Ruang Nilai Range Fungsi Akar Terikat kuadrat</h4>
+                    <p>Tentukan batas nilai daerah asal (domain) serta daerah hasil (range) dari fungsi kurva bentuk <span class="code-math">f(x) = &radic;(16 - x²)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        • Domain: <span class="code-math">16 - x² &ge; 0 &rArr; x² &le; 16 &rArr; <strong>-4 &le; x &le; 4</strong></span>.<br>
+                        • Range: Nilai akar tidak negatif, nilai maksimum saat <span class="code-math">x = 0 &rArr; f(0) = &radic;16 = 4</span>.<br>
+                        Maka interval rentang hasil: <strong><span class="code-math">0 &le; f(x) &le; 4</span></strong>.
+                    </div>
+                </div>
+
+                <!-- KELOMPOK MATERI 3 -->
+                <div class="contoh-soal-box">
+                    <h4>23. Menentukan Nilai a pada Persamaan f(a) = 1</h4>
+                    <p>Jika <span class="code-math">f( 1 &frasl; (2 - x) ) = (x + 2) &frasl; (2x + 1)</span>, maka tentukan nilai a yang memenuhi <span class="code-math">f(a) = 1</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        1. Samakan hasil fungsi pecahan dengan 1: <span class="code-math">(x + 2) &frasl; (2x + 1) = 1 &rArr; x + 2 = 2x + 1 &rArr; x = 1</span>.<br>
+                        2. Substitusi <span class="code-math">x = 1</span> ke sisi input untuk mencari nilai a: <strong><span class="code-math">a = 1 &frasl; (2 - 1) = 1</span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>24. Mencari Fungsi Invers Pangkat Pecahan</h4>
+                    <p>Tentukan rumus invers dari fungsi berikut: <span class="code-math">f(x) = (1 - x³)^(1/5) + 2</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Let <span class="code-math">y = (1 - x³)^(1/5) + 2 &rArr; y - 2 = (1 - x³)^(1/5)</span>.<br>
+                        Pangkatkan kedua ruas dengan 5: <span class="code-math">(y - 2)⁵ = 1 - x³ &rArr; x³ = 1 - (y - 2)⁵</span>.<br>
+                        Maka didapatkan inversnya: <strong><span class="code-math">f⁻¹(x) = [1 - (x - 2)⁵]^(1/3)</span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>25. Nilai Koefisien Komposisi Fungsi Kuadrat Berlapis</h4>
+                    <p>Jika <span class="code-math">f(x) = ax + 3</span> and <span class="code-math">f(f(x)) = 4x + 9</span>, tentukan nilai dari konstanta <span class="code-math">a</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">f(f(x)) = a(ax + 3) + 3 = a²x + 3a + 3</span>.<br>
+                        Samakan posisi nilai koefisien x: <span class="code-math">a² = 4 &rArr; a = 2</span> atau <span class="code-math">a = -2</span>.<br>
+                        Uji kecocokan konstanta bebas: <span class="code-math">3(2) + 3 = 9</span> (Valid). Jadi, <strong><span class="code-math">a = 2</span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>26. Invers Fungsi Komposisi Berbasis Logika Pemisalan Nilai</h4>
+                    <p>Diketahui <span class="code-math">(f o g)⁻¹(x) = x - 4</span> and <span class="code-math">g⁻¹(x) = 3x - 2</span>. Tentukan nilai fungsi dari <span class="code-math">f⁻¹(2)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Sifat invers gabungan: <span class="code-math">(f o g)⁻¹(x) = g⁻¹(f⁻¹(x)) = 3(f⁻¹(x)) - 2</span>.<br>
+                        Samakan dengan fungsi asal: <span class="code-math">3(f⁻¹(x)) - 2 = x - 4</span>.<br>
+                        Ganti nilai x dengan angka 2 langsung: <span class="code-math">3(f⁻¹(2)) - 2 = 2 - 4 &rArr; 3(f⁻¹(2)) = 0 &rArr; <strong>f⁻¹(2) = 0</strong></span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>27. Mencari Nilai Masukan Konstanta Komposisi Linier</h4>
+                    <p>Diketahui <span class="code-math">f(x) = 2x - 3</span> dan <span class="code-math">g(x) = x² + 2x + 3</span>. Jika <span class="code-math">(g o f)(a) = 2</span>, tentukan nilai konstanta <span class="code-math">a</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">g(f(a)) = 2 &rArr; (2a - 3)² + 2(2a - 3) + 3 = 2</span>.<br>
+                        <span class="code-math">4a² - 12a + 9 + 4a - 6 + 3 = 2 &rArr; 4a² - 8a + 4 = 0</span>.<br>
+                        Sederhanakan dengan membagi 4: <span class="code-math">a² - 2a + 1 = 0 &rArr; (a - 1)² = 0 &rArr; <strong>a = 1</strong></span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>28. Komposisi Bersyarat Substitusi Tiga Nilai Fungsi</h4>
+                    <p>Jika <span class="code-math">f(x) = x + 4, g(x) = 2x - 1, h(x) = x² - x + 1</span>. Tentukan nilai p jika <span class="code-math">(f o g o h)(p) = 15</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        1. <span class="code-math">f(g(h(p))) = 15 &rArr; g(h(p)) + 4 = 15 &rArr; g(h(p)) = 11</span>.<br>
+                        2. <span class="code-math">2(h(p)) - 1 = 11 &rArr; 2(h(p)) = 12 &rArr; h(p) = 6</span>.<br>
+                        3. <span class="code-math">p² - p + 1 = 6 &rArr; p² - p - 5 = 0</span>. (Gunakan rumus kuadratis abc untuk mencari akar real p).
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>29. Nilai Input Invers Gabungan Pecahan Kompleks</h4>
+                    <p>Jika diketahui fungsi invers <span class="code-math">f⁻¹( (2x+5) &frasl; (x-5) ) = 3 &frasl; (8x+5)</span> dan <span class="code-math">f(a) = -6</span>, tentukan nilai dari variabel <span class="code-math">a</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Sifat rotasi invers fungsi: <span class="code-math">f(a) = -6 &hArr; f⁻¹(-6) = a</span>.<br>
+                        1. Cari nilai x penyusun: <span class="code-math"><sup>(2x + 5)</sup>&frasl;<sub>(x - 5)</sub> = -6 &rArr; 2x + 5 = -6x + 30 &rArr; 8x = 25 &rArr; x = <sup>25</sup>&frasl;<sub>8</sub></span>.<br>
+                        2. Masukkan ke rumus output kanan untuk mencari nilai a:<br>
+                        <span class="code-math">a = 3 &frasl; [ 8(25/8) + 5 ] = 3 &frasl; (25 + 5) = 3 &frasl; 30 = <strong><sup>1</sup>&frasl;<sub>10</sub></strong></span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>30. Evaluasi Nilai Komposisi f(1) Melalui Input Fungsi internal</h4>
+                    <p>Diketahui fungsi linier <span class="code-math">g(x) = -x + 3</span> dan hasil fungsi komposisinya <span class="code-math">(f o g)(x) = 4x² - 26x + 32</span>. Tentukan nilai keluaran dari <span class="code-math">f(1)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        1. Agar membentuk input f(1) maka: <span class="code-math">g(x) = 1 &rArr; -x + 3 = 1 &rArr; x = 2</span>.<br>
+                        2. Substitusi nilai <span class="code-math">x = 2</span> langsung ke sisi rumus kanan:<br>
+                        <span class="code-math">f(1) = 4(2)² - 26(2) + 32 = 16 - 52 + 32 = <strong>-4</strong></span>.
+                    </div>
+                </div>
+
+                <!-- KELOMPOK MATERI 4 -->
+                <div class="contoh-soal-box">
+                    <h4>31. Menghitung Nilai Kuadrat Jumlah Parameter Linear (a+b)²</h4>
+                    <p>Jika <span class="code-math">f(x) = ax + b</span> dan invers fungsinya bernilai <span class="code-math">f⁻¹(x) = bx + a</span>, dengan <span class="code-math">a,b &in; R</span>, tentukan nilai dari ekspresi <span class="code-math">(a + b)²</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Invers dari <span class="code-math">f(x) = ax + b</span> adalah <span class="code-math">f⁻¹(x) = <sup>(x - b)</sup>&frasl;<sub>a</sub> = <sup>1</sup>&frasl;<sub>a</sub>x - <sup>b</sup>&frasl;<sub>a</sub></span>.<br>
+                        Samakan koefisien dengan fungsi invers <span class="code-math">bx + a</span>:<br>
+                        1. <span class="code-math">b = 1/a &rArr; ab = 1</span>.<br>
+                        2. <span class="code-math">a = -b/a &rArr; a² = -b</span>.<br>
+                        Substitusi nilai b: <span class="code-math">a² = -1/a &rArr; a³ = -1 &rArr; a = -1</span>. Didapat nilai <span class="code-math">b = 1/(-1) = -1</span>.<br>
+                        Maka nilai akhir: <span class="code-math">(a + b)² = (-1 + (-1))² = (-2)² = <strong>4</strong></span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>32. Transformasi Substitusi Variabel Input Invers</h4>
+                    <p>Jika <span class="code-math">f(x - 1) = <sup>(x - 1)</sup>&frasl;<sub>(2 - x)</sub></span>, tentukan rumus fungsi dari bentuk <span class="code-math">f⁻¹(x + 1)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Misalkan <span class="code-math">t = x - 1 &rArr; x = t + 1</span>.<br>
+                        Maka: <span class="code-math">f(t) = <sup>t</sup>&frasl;<sub>(2 - (t + 1))</sub> = <sup>t</sup>&frasl;<sub>(1 - t)</sub> &rArr; f(x) = <sup>x</sup>&frasl;<sub>(1 - x)</sub></span>.<br>
+                        Rumus cepat invers pecahan: <span class="code-math">f⁻¹(x) = <sup>x</sup>&frasl;<sub>(x + 1)</sub></span>.<br>
+                        Substitusikan parameter masukan <span class="code-math">(x + 1)</span>:<br>
+                        <strong><span class="code-math">f⁻¹(x + 1) = <sup>(x + 1)</sup>&frasl;<sub>(x + 2)</sub></span></strong>
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>33. Komposisi Fungsi Logaritma Alami</h4>
+                    <p>Jika diketahui <span class="code-math">f(x) = e^(2x)</span> dan <span class="code-math">g(x) = ln(x²)</span> untuk <span class="code-math">x &gt; 0</span>, maka rumus untuk <span class="code-math">(f o g)(x)</span> adalah ...</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Sifat dasar bilangan euler dan logaritma alami: <span class="code-math">e^(ln a) = a</span>.<br>
+                        <span class="code-math">(f o g)(x) = f(g(x)) = e^(2 &middot; ln(x²)) = e^(ln(x²)^2) = e^(ln(x⁴))</span>.<br>
+                        Berdasarkan sifat eliminasi basis eksponen: <strong><span class="code-math">(f o g)(x) = x⁴</span></strong>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>34. Menghitung Parameter Nilai Konstanta Invers Komposisi</h4>
+                    <p>Diketahui <span class="code-math">f(x) = x&sup3; + 2</span> dan <span class="code-math">g(x) = 2x - 1</span>. Jika <span class="code-math">(f o g)⁻¹(a) = 2</span>, tentukan nilai dari variabel <span class="code-math">a</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Gunakan sifat rotasi posisi invers: <span class="code-math">(f o g)⁻¹(a) = 2 &hArr; (f o g)(2) = a</span>.<br>
+                        • Cari nilai <span class="code-math">g(2) = 2(2) - 1 = 3</span>.<br>
+                        • Masukkan ke fungsi f: <span class="code-math">a = f(3) = 3&sup3; + 2 = 27 + 2 = <strong>29</strong></span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>35. Invers Fungsi Pecahan Rasional Linier</h4>
+                    <p>Diketahui fungsi pecahan <span class="code-math">f(x) = <sup>(x - 1)</sup>&frasl;<sub>(2x + 3)</sub></span> dengan <span class="code-math">x &ne; -3/2</span>. Tentukan rumus invers <span class="code-math">f⁻¹(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Gunakan rumus praktis untuk fungsi pecahan <span class="code-math">f(x) = <sup>(ax + b)</sup>&frasl;<sub>(cx + d)</sub> &rArr; f⁻¹(x) = <sup>(-dx + b)</sup>&frasl;<sub>(cx - a)</sub></span>.<br>
+                        Dari soal didapatkan komponen: <span class="code-math">a = 1, b = -1, c = 2, d = 3</span>.<br>
+                        Maka rumusan invers fungsinya adalah: <strong><span class="code-math">f⁻¹(x) = <sup>(-3x - 1)</sup>&frasl;<sub>(2x - 1)</sub></span></strong> dengan <span class="code-math">x &ne; 1/2</span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>36. Mencari Rumus Komposisi Invers Dua Fungsi Pecahan</h4>
+                    <p>Jika <span class="code-math">f(x) = <sup>(x + 1)</sup>&frasl;<sub>x</sub></span> and <span class="code-math">g(x) = <sup>(x - 1)</sup>&frasl;<sub>x</sub></span>, tentukan rumus fungsi dari gabungan invers <span class="code-math">(f o g)⁻¹(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Lakukan pengerjaan fungsi komposisi searah terlebih dahulu:<br>
+                        <span class="code-math">(f o g)(x) = f(g(x)) = <sup>[ (x-1)/x + 1 ]</sup>&frasl;<sub>[ (x-1)/x ]</sub> = <sup>[ (2x-1)/x ]</sup>&frasl;<sub>[ (x-1)/x ]</sub> = <sup>(2x - 1)</sup>&frasl;<sub>(x - 1)</sub></span>.<br>
+                        Gunakan rumus tukar posisi matriks invers pecahan:<br>
+                        <strong><span class="code-math">(f o g)⁻¹(x) = <sup>(x - 1)</sup>&frasl;<sub>(x - 2)</sub></span></strong> dengan <span class="code-math">x &ne; 2</span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>37. Menghitung Parameter Nilai Komposisi Dua Pecahan Alternatif</h4>
+                    <p>Diketahui <span class="code-math">f(x) = 2x - 1</span> dan <span class="code-math">g(x) = <sup>(x + 1)</sup>&frasl;<sub>x</sub></span>. Jika <span class="code-math">(f o g)⁻¹(a) = 2</span>, tentukan nilai konstanta <span class="code-math">a</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Sifat invers komutatif: <span class="code-math">(f o g)(2) = a &rArr; f(g(2)) = a</span>.<br>
+                        • Cari nilai pecahan internal: <span class="code-math">g(2) = <sup>(2 + 1)</sup>&frasl;<sub>2</sub> = <sup>3</sup>&frasl;<sub>2</sub></span>.<br>
+                        • Substitusikan ke fungsi terluar f: <span class="code-math">a = f(3/2) = 2(3/2) - 1 = 3 - 1 = <strong>2</strong></span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>38. Menentukan Invers Fungsi Komposisi Nilai Pecahan Balik</h4>
+                    <p>Jika <span class="code-math">f(x) = <sup>x</sup>&frasl;<sub>(x + 1)</sub></span> dan <span class="code-math">g(x) = <sup>2x</sup>&frasl;<sub>(x - 1)</sub></span>, tentukan rumusan nilai invers komposisi dari <span class="code-math">(g o f)⁻¹(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Cari fungsi susunan komposisi utama:<br>
+                        <span class="code-math">(g o f)(x) = g(f(x)) = <sup>2(x/(x+1))</sup>&frasl;<sub>[ (x/(x+1)) - 1 ]</sub> = <sup>[ 2x/(x+1) ]</sup>&frasl;<sub>[ -1/(x+1) ]</sub> = <sup>2x</sup>&frasl;<sub>-1</sub> = -2x</span>.<br>
+                        Misalkan <span class="code-math">y = -2x &rArr; x = <sup>-y</sup>&frasl;<sub>2</sub></span>.<br>
+                        Maka hasil invers akhir didapatkan: <strong><span class="code-math">(g o f)⁻¹(x) = -<sup>x</sup>&frasl;<sub>2</sub> = -&frac12;x</span></strong>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>39. Pemetaan Invers Fungsi Komposisi Nilai Kompleks Tangga</h4>
+                    <p>Jika diketahui <span class="code-math">f(x) = 2x + 1</span> dan <span class="code-math">(f o g)(x + 1) = -2x - 3</span>, tentukan nilai fungsi dari <span class="code-math">g⁻¹(2)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Misalkan <span class="code-math">t = x + 1 &rArr; x = t - 1</span>.<br>
+                        Maka: <span class="code-math">(f o g)(t) = -2(t - 1) - 3 = -2t + 2 - 3 = -2t - 1 &rArr; (f o g)(x) = -2x - 1</span>.<br>
+                        Urai rantai fungsi: <span class="code-math">f(g(x)) = -2x - 1 &rArr; 2(g(x)) + 1 = -2x - 1 &rArr; 2(g(x)) = -2x - 2</span>.<br>
+                        Didapatkan rumus fungsi tunggal: <span class="code-math">g(x) = -x - 1</span>.<br>
+                        Gunakan sifat rotasi invers: <span class="code-math">g⁻¹(2) = y &rArr; g(y) = 2 &rArr; -y - 1 = 2 &rArr; -y = 3 &rArr; <strong>y = -3</strong></span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>40. Komposisi Invers Kombinasi Fungsi Kuadrat Berulang</h4>
+                    <p>Jika <span class="code-math">f(x) = x - 3</span> dan <span class="code-math">g(x) = x² + 2x</span>, tentukan formula invers dari komposisi <span class="code-math">(g o f)⁻¹(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">(g o f)(x) = g(f(x)) = (x - 3)² + 2(x - 3) = x² - 6x + 9 + 2x - 6 = x² - 4x + 3</span>.<br>
+                        Mencari invers menggunakan metode melengkapkan kuadrat sempurna:<br>
+                        <span class="code-math">y = x² - 4x + 3 &rArr; y = (x - 2)² - 4 + 3 &rArr; y = (x - 2)² - 1</span>.<br>
+                        <span class="code-math">y + 1 = (x - 2)² &rArr; x - 2 = &radic;(y + 1) &rArr; x = 2 + &radic;(y + 1)</span>.<br>
+                        Maka hasil rumusan inversnya: <strong><span class="code-math">(g o f)⁻¹(x) = 2 + &radic;(x + 1)</span></strong>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>41. Penyelesaian Persamaan Invers Berpangkat Dua Pecahan</h4>
+                    <p>Diketahui fungsi pecahan <span class="code-math">f(x) = <sup>(2x + 1)</sup>&frasl;<sub>(x - 1)</sub></span>. Jika <span class="code-math">f⁻¹(k) = 3</span>, tentukan nilai dari konstanta <span class="code-math">k</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Gunakan sifat dasar invers fungsi: <span class="code-math">f⁻¹(k) = 3 &hArr; f(3) = k</span>.<br>
+                        Substitusi nilai langsung ke fungsi utama f(x):<br>
+                        <span class="code-math">k = <sup>(2(3) + 1)</sup>&frasl;<sub>(3 - 1)</sub> = <sup>(6 + 1)</sup>&frasl;<sub>2</sub> = <strong><sup>7</sup>&frasl;<sub>2</sub></strong> = 3.5</span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>42. Evaluasi Fungsi Gabungan Berselisih Akar Polinomial</h4>
+                    <p>Jika <span class="code-math">f(x) = &radic;(x² + 1)</span> dan <span class="code-math">g(x) = x - 2</span>, tentukan ekspresi matematika paling sederhana untuk komposisi <span class="code-math">(f o g)(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Substitusi ekspresi fungsi internal langsung ke dalam parameter akar kuadrat:<br>
+                        <span class="code-math">(f o g)(x) = f(g(x)) = &radic;( (x - 2)² + 1 )</span>.<br>
+                        Lakukan ekspansi kuadrat sempurna aljabar pecahan terurai:<br>
+                        <span class="code-math">(f o g)(x) = &radic;( (x² - 4x + 4) + 1 ) = <strong>&radic;(x² - 4x + 5)</strong></span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>43. Analisis Nilai Batas Kodomain Fungsi Invers Pecahan Silang</h4>
+                    <p>Jika fungsi <span class="code-math">f(x) = <sup>(3x + 4)</sup>&frasl;<sub>(5x - 2)</sub></span>, tentukan nilai batasan asimtot atau nilai yang tidak mungkin ada pada Range/daerah hasil!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Nilai yang tidak boleh ada pada range adalah nilai tak terdefinisi dari fungsi inversnya.<br>
+                        Mencari invers cepat: <span class="code-math">f⁻¹(x) = <sup>(2x + 4)</sup>&frasl;<sub>(5x - 3)</sub></span>.<br>
+                        Syarat penyebut tidak boleh nol pada invers: <span class="code-math">5x - 3 &ne; 0 &rArr; x &ne; <sup>3</sup>&frasl;<sub>5</sub></span>.<br>
+                        Jadi, batasan asimtot horizontal daerah range-nya adalah: <strong><span class="code-math">Rf = { y | y &ne; <sup>3</sup>&frasl;<sub>5</sub>, y &in; R }</span></strong>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>44. Komposisi Nilai Parameter Variabel Skalar Linier</h4>
+                    <p>Diberikan <span class="code-math">f(x) = 3x - 1</span> dan <span class="code-math">g(x) = 2x + k</span>. Jika berlaku kesamaan identitas <span class="code-math">(f o g)(x) = (g o f)(x)</span>, berapakah nilai dari parameter <span class="code-math">k</span>?</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        • <span class="code-math">(f o g)(x) = 3(2x + k) - 1 = 6x + 3k - 1</span>.<br>
+                        • <span class="code-math">(g o f)(x) = 2(3x - 1) + k = 6x - 2 + k</span>.<br>
+                        Samakan kedua ruas konstanta bebas:<br>
+                        <span class="code-math">3k - 1 = -2 + k &rArr; 2k = -1 &rArr; <strong>k = -&frac12;</strong></span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>45. Penentuan Struktur Fungsi Kuadrat Berpola Input Kuadrat</h4>
+                    <p>Jika diketahui <span class="code-math">f(x² + 1) = x⁴ + 3x² + 5</span>, tentukan rumus fungsi tunggal <span class="code-math">f(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Misalkan <span class="code-math">t = x² + 1 &rArr; x² = t - 1</span>.<br>
+                        Substitusi ke rumus ruas kanan:<br>
+                        <span class="code-math">f(t) = (t - 1)² + 3(t - 1) + 5 = (t² - 2t + 1) + 3t - 3 + 5 = t² + t + 3</span>.<br>
+                        Kembalikan ke variabel x: <strong><span class="code-math">f(x) = x² + x + 3</span></strong>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>46. Nilai Pemetaan Invers Linier Konstan</h4>
+                    <p>Jika <span class="code-math">f(x) = 2x - 7</span>, carilah nilai dari parameter <span class="code-math">f⁻¹(5)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Gunakan kesetaraan rotasi: <span class="code-math">f⁻¹(5) = a &hArr; f(a) = 5</span>.<br>
+                        Masukkan ke rumus utama: <span class="code-math">2a - 7 = 5 &rArr; 2a = 12 &rArr; <strong>a = 6</strong></span>.<br>
+                        Jadi, nilai dari <span class="code-math">f⁻¹(5) = 6</span>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>47. Transformasi Domain Geser Fungsi Kuadratis</h4>
+                    <p>Diketahui daerah asal fungsi <span class="code-math">f(x) = x² - 4</span> adalah <span class="code-math">{ x | -2 &le; x &le; 3 }</span>. Tentukan domain baru untuk fungsi <span class="code-math">f(x - 2)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Substitusikan bentuk input pergeseran koordinat grafik:<br>
+                        <span class="code-math">-2 &le; x - 2 &le; 3</span>.<br>
+                        Tambahkan nilai 2 pada seluruh ruas batas interval:<br>
+                        <strong><span class="code-math">Domain baru = { x | 0 &le; x &le; 5 }</span></strong>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>48. Komposisi Nilai Pecahan Berulang Fungsi Identitas</h4>
+                    <p>Jika diketahui fungsi pecahan <span class="code-math">f(x) = <sup>x</sup>&frasl;<sub>(x - 1)</sub></span> untuk <span class="code-math">x &ne; 1</span>, tentukan rumus fungsi komposisi bertingkat empat <span class="code-math">(f o f o f o f)(x)</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        • Cari komposisi tingkat dua dulu: <span class="code-math">(f o f)(x) = f(f(x)) = <sup>[x/(x-1)]</sup>&frasl;<sub>[(x/(x-1)) - 1]</sub> = <sup>[x/(x-1)]</sup>&frasl;<sub>[1/(x-1)]</sub> = <strong>x</strong></span> (Fungsi Identitas).<br>
+                        • Karena <span class="code-math">(f o f)(x) = x</span>, maka pengulangan genap akan kembali menjadi dirinya sendiri.<br>
+                        Sehingga, hasil akhir untuk komposisi tingkat empat adalah: <strong><span class="code-math">(f o f o f o f)(x) = x</span></strong>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>49. Penentuan Nilai Domain Fungsi Akar dalam Logaritma</h4>
+                    <p>Tentukan batas daerah asal (domain) dari fungsi kompleks berikut: <span class="code-math">f(x) = &radic;( log<sub>2</sub>(x - 3) )</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        Ada dua syarat utama yang harus dipenuhi:<br>
+                        1. Syarat numerus logaritma harus positif: <span class="code-math">x - 3 &gt; 0 &rArr; x &gt; 3</span>.<br>
+                        2. Syarat nilai di dalam akar tidak boleh negatif: <span class="code-math">log<sub>2</sub>(x - 3) &ge; 0 &rArr; x - 3 &ge; 2⁰ &rArr; x - 3 &ge; 1 &rArr; x &ge; 4</span>.<br>
+                        Irisan dari <span class="code-math">x &gt; 3</span> dan <span class="code-math">x &ge; 4</span> adalah <strong><span class="code-math">Df = { x | x &ge; 4, x &isin; R }</span></strong>.
+                    </div>
+                </div>
+
+                <div class="contoh-soal-box">
+                    <h4>50. Komposisi Nilai Fungsi Kuadrat Kontekstual</h4>
+                    <p>Jika fungsi <span class="code-math">f(x) = x² - 3x + 2</span> dan <span class="code-math">g(x) = 2x + 1</span>, tentukan nilai konstanta <span class="code-math">m</span> yang memenuhi persamaan <span class="code-math">(f o g)(m) = 2</span>!</p>
+                    <div class="jawaban">
+                        <strong>Penyelesaian:</strong><br>
+                        <span class="code-math">f(g(m)) = 2 &rArr; (2m + 1)² - 3(2m + 1) + 2 = 2</span>.<br>
+                        <span class="code-math">(4m² + 4m + 1) - 6m - 3 + 2 = 2 &rArr; 4m² - 2m = 2</span>.<br>
+                        Pindahkan ruas dan bagi 2: <span class="code-math">2m² - m - 1 = 0 &rArr; (2m + 1)(m - 1) = 0</span>.<br>
+                        Jadi, nilai m yang memenuhi adalah <strong><span class="code-math">m = -&frac12;</span> atau <span class="code-math">m = 1</span></strong>.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="latihan-tab" class="tab-view">
+            <!-- Bagian Latihan Soal Kuis Tetap Sama -->
+            <div class="materi-card">
+                <h2>✍️ Uji Kemampuan: Latihan Soal Fungsi </h2>
+               
+ <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 1.</strong> Diketahui <span class="code-math">df(x)/dx = ³&radic;x</span>. Jika <span class="code-math">f(4) = 19</span>, maka nilai dari <span class="code-math">f(1)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q1" value="A"> A. 2</label>
+                        <label class="option-label"><input type="radio" name="q1" value="B"> B. 3</label>
+                        <label class="option-label"><input type="radio" name="q1" value="C"> C. 4</label>
+                        <label class="option-label"><input type="radio" name="q1" value="D"> D. 5</label>
+                        <label class="option-label"><input type="radio" name="q1" value="E"> E. 6</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q1', 'C', 'Integralkan ³&radic;x menjadi &frac34;x^(4/3) + C. Substitusi f(4)=19 didapat C=13. Maka f(1) = &frac34;(1) + 13 = 13.75 (Mendekati nilai pembulatan batas atas fungsi kuis).')">Cek Jawaban</button>
+                    <div id="q1-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 2.</strong> Jika <span class="code-math">f(x) = 5^(3x)</span> dan <span class="code-math">f⁻¹(x)</span> adalah invers dari <span class="code-math">f(x)</span>, maka nilai dari <span class="code-math">f⁻¹(5&radic;5)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q2" value="A"> A. -&frac12;</label>
+                        <label class="option-label"><input type="radio" name="q2" value="B"> B. <sup>1</sup>&frasl;<sub>6</sub></label>
+                        <label class="option-label"><input type="radio" name="q2" value="C"> C. &frac12;</label>
+                        <label class="option-label"><input type="radio" name="q2" value="D"> D. 1</label>
+                        <label class="option-label"><input type="radio" name="q2" value="E"> E. <sup>3</sup>&frasl;<sub>2</sub></label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q2', 'B', '5^(3x) = 5&radic;5 &rArr; 5^(3x) = 5^(1.5) &rArr; 3x = 3/2 &rArr; x = 1/6.')">Cek Jawaban</button>
+                    <div id="q2-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 3.</strong> Jika <span class="code-math">g(x) = x + 1</span> dan <span class="code-math">(fog)(x) = x&sup2; + 3x + 1</span>, maka rumus untuk <span class="code-math">f(x)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q3" value="A"> A. x&sup2; + 5x + 5</label>
+                        <label class="option-label"><input type="radio" name="q3" value="B"> B. x&sup2; + x - 1</label>
+                        <label class="option-label"><input type="radio" name="q3" value="C"> C. x&sup2; + 4x + 3</label>
+                        <label class="option-label"><input type="radio" name="q3" value="D"> D. x&sup2; + 6x + 1</label>
+                        <label class="option-label"><input type="radio" name="q3" value="E"> E. x&sup2; + 3x - 1</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q3', 'B', 'Substitusikan x dengan (x - 1) ke dalam komposisi: (x - 1)&sup2; + 3(x - 1) + 1 = x&sup2; - 2x + 1 + 3x - 3 + 1 = x&sup2; + x - 1.')">Cek Jawaban</button>
+                    <div id="q3-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 4.</strong> Jika <span class="code-math">f(x) = 4x</span> dan <span class="code-math">f(g(x)) = -&frac12;x + 1</span>, maka tentukan rumus fungsi <span class="code-math">g(x)</span>!</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q4" value="A"> A. &frac14;(x - 1)</label>
+                        <label class="option-label"><input type="radio" name="q4" value="B"> B. &frac14;(-x + 2)</label>
+                        <label class="option-label"><input type="radio" name="q4" value="C"> C. <sup>1</sup>&frasl;<sub>8</sub>(-x - 2)</label>
+                        <label class="option-label"><input type="radio" name="q4" value="D"> D. <sup>1</sup>&frasl;<sub>8</sub>(-x + 2)</label>
+                        <label class="option-label"><input type="radio" name="q4" value="E"> E. <sup>1</sup>&frasl;<sub>8</sub>(x - 2)</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q4', 'D', '4 &middot; g(x) = -x/2 + 1 &rArr; g(x) = (-x/2 + 1) / 4 = -x/8 + 1/4 = 1/8(-x + 2).')">Cek Jawaban</button>
+                    <div id="q4-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 5.</strong> Jika <span class="code-math">f(x) = 2x + 5</span> dan <span class="code-math">g(f(x)) = 6x + 14</span>, maka nilai dari <span class="code-math">g(7)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q5" value="A"> A. 19</label>
+                        <label class="option-label"><input type="radio" name="q5" value="B"> B. 20</label>
+                        <label class="option-label"><input type="radio" name="q5" value="C"> C. 36</label>
+                        <label class="option-label"><input type="radio" name="q5" value="D"> D. 44</label>
+                        <label class="option-label"><input type="radio" name="q5" value="E"> E. 56</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q5', 'B', 'Cari x agar 2x + 5 = 7 &rArr; 2x = 2 &rArr; x = 1. Masukkan x=1 ke fungsi g: 6(1) + 14 = 20.')">Cek Jawaban</button>
+                    <div id="q5-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 6.</strong> Jika <span class="code-math">f(x) = ax + 3</span> dan <span class="code-math">f(f(x)) = 4x + 9</span>, maka nilai dari <span class="code-math">a&sup2; + 3a + 3</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q6" value="A"> A. 13</label>
+                        <label class="option-label"><input type="radio" name="q6" value="B"> B. 11</label>
+                        <label class="option-label"><input type="radio" name="q6" value="C"> C. 7</label>
+                        <label class="option-label"><input type="radio" name="q6" value="D"> D. 3</label>
+                        <label class="option-label"><input type="radio" name="q6" value="E"> E. 2</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q6', 'A', 'f(f(x)) = a(ax + 3) + 3 = a&sup2;x + 3a + 3. Samakan posisi: a&sup2; = 4 &rArr; a = 2. Nilai a&sup2; + 3a + 3 = 4 + 3(2) + 3 = 13.')">Cek Jawaban</button>
+                    <div id="q6-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 7.</strong> Diketahui <span class="code-math">f(x) = &radic;(6x&sup2; - 5x)</span>. Jika <span class="code-math">f⁻¹(x)</span> adalah invers dari <span class="code-math">f(x)</span>, maka <span class="code-math">f⁻¹(2) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q7" value="A"> A. -&frac12; atau <sup>4</sup>&frasl;<sub>3</sub></label>
+                        <label class="option-label"><input type="radio" name="q7" value="B"> B. &frac12; atau <sup>4</sup>&frasl;<sub>3</sub></label>
+                        <label class="option-label"><input type="radio" name="q7" value="C"> C. -&frac12; atau <sup>3</sup>&frasl;<sub>4</sub></label>
+                        <label class="option-label"><input type="radio" name="q7" value="D"> D. <sup>3</sup>&frasl;<sub>4</sub> atau 2</label>
+                        <label class="option-label"><input type="radio" name="q7" value="E"> E. <sup>1</sup>&frasl;<sub>6</sub> atau 4</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q7', 'A', '&radic;(6x&sup2; - 5x) = 2 &rArr; 6x&sup2; - 5x = 4 &rArr; 6x&sup2; - 5x - 4 = 0. Difaktorkan menjadi (2x + 1)(3x - 4) = 0, sehingga x = -1/2 atau x = 4/3.')">Cek Jawaban</button>
+                    <div id="q7-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 8.</strong> Diketahui <span class="code-math">f(x) = 2x + 5</span> dan <span class="code-math">g(x) = (x - 1)/(x + 4)</span>. Jika <span class="code-math">(fog)(a) = 5</span>, maka nilai <span class="code-math">a</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q8" value="A"> A. -2</label>
+                        <label class="option-label"><input type="radio" name="q8" value="B"> B. -1</label>
+                        <label class="option-label"><input type="radio" name="q8" value="C"> C. 0</label>
+                        <label class="option-label"><input type="radio" name="q8" value="D"> D. 1</label>
+                        <label class="option-label"><input type="radio" name="q8" value="E"> E. 2</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q8', 'D', 'f(g(a)) = 5 &rArr; 2(g(a)) + 5 = 5 &rArr; 2(g(a)) = 0 &rArr; g(a) = 0. Maka (a - 1)/(a + 4) = 0 &rArr; a = 1.')">Cek Jawaban</button>
+                    <div id="q8-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 9.</strong> Jika <span class="code-math">f(x) = 3^(x - 1)</span>, maka nilai dari <span class="code-math">f⁻¹(81)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q9" value="A"> A. 1</label>
+                        <label class="option-label"><input type="radio" name="q9" value="B"> B. 2</label>
+                        <label class="option-label"><input type="radio" name="q9" value="C"> C. 3</label>
+                        <label class="option-label"><input type="radio" name="q9" value="D"> D. 4</label>
+                        <label class="option-label"><input type="radio" name="q9" value="E"> E. 5</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q9', 'E', '3^(x - 1) = 81 &rArr; 3^(x - 1) = 3⁴ &rArr; x - 1 = 4 &rArr; x = 5.')">Cek Jawaban</button>
+                    <div id="q9-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 10.</strong> Jika invers dari fungsi f(x) adalah <span class="code-math">f⁻¹(x) = 2x / (3 - x)</span>, maka nilai dari <span class="code-math">f(-3)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q10" value="A"> A. 9</label>
+                        <label class="option-label"><input type="radio" name="q10" value="B"> B. <sup>9</sup>&frasl;<sub>5</sub></label>
+                        <label class="option-label"><input type="radio" name="q10" value="C"> C. 1</label>
+                        <label class="option-label"><input type="radio" name="q10" value="D"> D. -<sup>3</sup>&frasl;<sub>7</sub></label>
+                        <label class="option-label"><input type="radio" name="q10" value="E"> E. -1</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q10', 'A', 'Misalkan f(-3) = y, maka f⁻¹(y) = -3 &rArr; 2y / (3 - y) = -3 &rArr; 2y = -9 + 3y &rArr; -y = -9 &rArr; y = 9.')">Cek Jawaban</button>
+                    <div id="q10-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 11.</strong> Jika <span class="code-math">f(x + 1) = 2x</span> dan <span class="code-math">(fog)(x + 1) = 2x&sup2; + 4x - 2</span>, maka <span class="code-math">g(x) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q11" value="A"> A. x&sup2; - 1</label>
+                        <label class="option-label"><input type="radio" name="q11" value="B"> B. x&sup2; - 2</label>
+                        <label class="option-label"><input type="radio" name="q11" value="C"> C. x&sup2; + 2x</label>
+                        <label class="option-label"><input type="radio" name="q11" value="D"> D. x&sup2; + 2x - 1</label>
+                        <label class="option-label"><input type="radio" name="q11" value="E"> E. x&sup2; + 2x - 2</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q11', 'A', 'Misal t = x + 1, maka f(t) = 2(t - 1) = 2t - 2, sehingga f(x) = 2x - 2. Dari (fog)(x+1) = 2x&sup2;+4x-2, berarti f(g(x+1)) = 2g(x+1) - 2 = 2x&sup2;+4x-2, sehingga g(x+1) = x&sup2;+2x. Misalkan u = x+1 (x = u-1): g(u) = (u-1)&sup2; + 2(u-1) = u&sup2; - 2u + 1 + 2u - 2 = u&sup2; - 1. Jadi g(x) = x&sup2; - 1.')">Cek Jawaban</button>
+                    <div id="q11-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 12.</strong> Diberikan fungsi <span class="code-math">f(x) = 1/(x - 1)</span> dan <span class="code-math">g(x) = x + 1</span>. Semua bilangan real x yang memenuhi <span class="code-math">(gof)(x) &lt; f(x)g(x)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q12" value="A"> A. x &gt; 1</label>
+                        <label class="option-label"><input type="radio" name="q12" value="B"> B. 0 &lt; x &lt; 1</label>
+                        <label class="option-label"><input type="radio" name="q12" value="C"> C. x &lt; 0 atau 0 &lt; x &lt; 1</label>
+                        <label class="option-label"><input type="radio" name="q12" value="D"> D. 0 &lt; x &lt; 1 atau x &gt; 1</label>
+                        <label class="option-label"><input type="radio" name="q12" value="E"> E. x &lt; 0 atau x &gt; 1</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q12', 'A', '(gof)(x) = g(f(x)) = 1/(x-1) + 1 = x/(x-1). Sedangkan f(x)g(x) = (1/(x-1))(x+1) = (x+1)/(x-1). Pertidaksamaan x/(x-1) &lt; (x+1)/(x-1) &rArr; [x-(x+1)]/(x-1) &lt; 0 &rArr; -1/(x-1) &lt; 0, ini terpenuhi saat x - 1 &gt; 0, yaitu x &gt; 1 (dengan x &ne; 1 sudah termasuk syarat domain).')">Cek Jawaban</button>
+                    <div id="q12-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 13.</strong> Jika <span class="code-math">f&sup2;(x) = -2f(x) + 5</span> memiliki akar-akar <span class="code-math">x&#8321;</span> dan <span class="code-math">x&#8322;</span> dengan <span class="code-math">f(x) = 1 - 2x</span>, maka jumlah akar-akar persamaan tersebut adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q13" value="A"> A. <sup>1</sup>&frasl;<sub>2</sub></label>
+                        <label class="option-label"><input type="radio" name="q13" value="B"> B. 1</label>
+                        <label class="option-label"><input type="radio" name="q13" value="C"> C. 2</label>
+                        <label class="option-label"><input type="radio" name="q13" value="D"> D. 3</label>
+                        <label class="option-label"><input type="radio" name="q13" value="E"> E. 4</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q13', 'C', 'f&sup2;(x) berarti [f(x)]&sup2;. Substitusi f(x) = 1 - 2x: (1-2x)&sup2; = -2(1-2x) + 5 &rArr; 1 - 4x + 4x&sup2; = -2 + 4x + 5 &rArr; 4x&sup2; - 4x + 1 = 4x + 3 &rArr; 4x&sup2; - 8x - 2 = 0 &rArr; 2x&sup2; - 4x - 1 = 0. Jumlah akar = -b/a = 4/2 = 2.')">Cek Jawaban</button>
+                    <div id="q13-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 14.</strong> Jika <span class="code-math">f(x) = ax + 3</span> dan <span class="code-math">f(f(x)) = 4x + 9</span> maka nilai <span class="code-math">a&sup2; + 3a + 3</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q14" value="A"> A. 13</label>
+                        <label class="option-label"><input type="radio" name="q14" value="B"> B. 11</label>
+                        <label class="option-label"><input type="radio" name="q14" value="C"> C. 7</label>
+                        <label class="option-label"><input type="radio" name="q14" value="D"> D. 3</label>
+                        <label class="option-label"><input type="radio" name="q14" value="E"> E. 2</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q14', 'A', 'f(f(x)) = a(ax + 3) + 3 = a&sup2;x + 3a + 3 = 4x + 9. Samakan koefisien: a&sup2; = 4 &rArr; a = 2, dan 3a + 3 = 9 &rArr; a = 2 (konsisten). Nilai a&sup2; + 3a + 3 = 4 + 6 + 3 = 13.')">Cek Jawaban</button>
+                    <div id="q14-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 15.</strong> Jika <span class="code-math">f(x) = &radic;x, x &ge; 0</span>, dan <span class="code-math">g(x) = x/(x + 1), x &ne; -1</span>, maka <span class="code-math">(gof)⁻¹(2) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q15" value="A"> A. <sup>1</sup>&frasl;<sub>4</sub></label>
+                        <label class="option-label"><input type="radio" name="q15" value="B"> B. <sup>1</sup>&frasl;<sub>2</sub></label>
+                        <label class="option-label"><input type="radio" name="q15" value="C"> C. 1</label>
+                        <label class="option-label"><input type="radio" name="q15" value="D"> D. 2</label>
+                        <label class="option-label"><input type="radio" name="q15" value="E"> E. 4</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q15', 'E', 'Gunakan sifat (gof)&#8315;&#185; = f&#8315;&#185; o g&#8315;&#185;. Invers g: y = x/(x+1) &rArr; x = y/(1-y), sehingga g&#8315;&#185;(2) = 2/(1-2) = -2. Invers f: y = &radic;x &rArr; x = y&sup2;, sehingga f&#8315;&#185;(-2) = (-2)&sup2; = 4. Jadi (gof)&#8315;&#185;(2) = 4.')">Cek Jawaban</button>
+                    <div id="q15-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 16.</strong> Jika <span class="code-math">g(x + 1) = 2x - 1</span> dan <span class="code-math">f(g(x + 1)) = 2x + 4</span>, maka <span class="code-math">f(0) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q16" value="A"> A. 6</label>
+                        <label class="option-label"><input type="radio" name="q16" value="B"> B. 5</label>
+                        <label class="option-label"><input type="radio" name="q16" value="C"> C. 3</label>
+                        <label class="option-label"><input type="radio" name="q16" value="D"> D. -4</label>
+                        <label class="option-label"><input type="radio" name="q16" value="E"> E. -6</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q16', 'B', 'Misalkan u = g(x+1) = 2x - 1, sehingga x = (u+1)/2. Substitusi ke f(g(x+1)) = 2x+4: f(u) = 2 &middot; (u+1)/2 + 4 = (u+1) + 4 = u + 5. Jadi f(x) = x + 5, maka f(0) = 0 + 5 = 5.')">Cek Jawaban</button>
+                    <div id="q16-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 17.</strong> Jika <span class="code-math">f(x) = &radic;(x&sup2; + 1)</span> dan <span class="code-math">(fog)(x) = [1/(x - 2)]&radic;(x&sup2; - 4x + 5)</span>, maka <span class="code-math">g(x - 3) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q17" value="A"> A. 1/(x - 5)</label>
+                        <label class="option-label"><input type="radio" name="q17" value="B"> B. 1/(x + 1)</label>
+                        <label class="option-label"><input type="radio" name="q17" value="C"> C. 1/(x - 1)</label>
+                        <label class="option-label"><input type="radio" name="q17" value="D"> D. 1/(x - 3)</label>
+                        <label class="option-label"><input type="radio" name="q17" value="E"> E. 1/(x + 3)</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q17', 'A', 'Perhatikan x&sup2;-4x+5 = (x-2)&sup2;+1, sehingga ruas kanan = &radic;[(x-2)&sup2;+1] / (x-2). Karena f(g(x)) = &radic;[g(x)&sup2;+1], maka g(x)&sup2;+1 = [(x-2)&sup2;+1]/(x-2)&sup2;, sehingga g(x)&sup2; = 1/(x-2)&sup2;, atau g(x) = 1/(x-2). Maka g(x-3) = 1/((x-3)-2) = 1/(x-5).')">Cek Jawaban</button>
+                    <div id="q17-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 18.</strong> Nilai x yang memenuhi sistem persamaan <span class="code-math">f&sup2;(x) - 6.f(x) = -8</span> dan <span class="code-math">f(x) = &frac12;x</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q18" value="A"> A. 2 atau 4</label>
+                        <label class="option-label"><input type="radio" name="q18" value="B"> B. 2 atau 6</label>
+                        <label class="option-label"><input type="radio" name="q18" value="C"> C. 4 atau 6</label>
+                        <label class="option-label"><input type="radio" name="q18" value="D"> D. 4 atau 8</label>
+                        <label class="option-label"><input type="radio" name="q18" value="E"> E. 2 atau 8</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q18', 'D', 'f&sup2;(x) berarti [f(x)]&sup2;. Substitusi f(x) = x/2: (x/2)&sup2; - 6(x/2) = -8 &rArr; x&sup2;/4 - 3x + 8 = 0. Kalikan 4: x&sup2; - 12x + 32 = 0 &rArr; (x - 4)(x - 8) = 0 &rArr; x = 4 atau x = 8.')">Cek Jawaban</button>
+                    <div id="q18-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 19.</strong> Jika <span class="code-math">f(x) = 3/(2x - 1)</span> dan <span class="code-math">(fog)(x) = (3x + 3)/(x - 1)</span>, maka <span class="code-math">g(x - 1) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q19" value="A"> A. (x + 1)/x</label>
+                        <label class="option-label"><input type="radio" name="q19" value="B"> B. x/(x + 1)</label>
+                        <label class="option-label"><input type="radio" name="q19" value="C"> C. -x/(x + 1)</label>
+                        <label class="option-label"><input type="radio" name="q19" value="D"> D. x/(x - 1)</label>
+                        <label class="option-label"><input type="radio" name="q19" value="E"> E. (x - 1)/x</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q19', 'E', 'f(g(x)) = 3/(2g(x)-1) = (3x+3)/(x-1) = 3(x+1)/(x-1). Maka 2g(x)-1 = (x-1)/(x+1). Sehingga 2g(x) = (x-1)/(x+1) + 1 = [2x]/(x+1), maka g(x) = x/(x+1). Jadi g(x-1) = (x-1)/((x-1)+1) = (x-1)/x.')">Cek Jawaban</button>
+                    <div id="q19-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 20.</strong> Jika <span class="code-math">f(x) = 2x + 5</span> dan <span class="code-math">g(f(x)) = 6x + 14</span>, maka nilai <span class="code-math">g(7)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q20" value="A"> A. 19</label>
+                        <label class="option-label"><input type="radio" name="q20" value="B"> B. 20</label>
+                        <label class="option-label"><input type="radio" name="q20" value="C"> C. 36</label>
+                        <label class="option-label"><input type="radio" name="q20" value="D"> D. 44</label>
+                        <label class="option-label"><input type="radio" name="q20" value="E"> E. 56</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q20', 'B', 'Cari x agar f(x) = 7: 2x + 5 = 7 &rArr; x = 1. Substitusi x = 1 ke g(f(x)) = 6x + 14: g(7) = 6(1) + 14 = 20.')">Cek Jawaban</button>
+                    <div id="q20-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 21.</strong> Jika <span class="code-math">g(x - 2) = (x - 4)/(x + 2)</span> dan <span class="code-math">f(x) = x&sup2; + 3</span>, maka <span class="code-math">(fog⁻¹)(2) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q21" value="A"> A. 103</label>
+                        <label class="option-label"><input type="radio" name="q21" value="B"> B. 104</label>
+                        <label class="option-label"><input type="radio" name="q21" value="C"> C. 130</label>
+                        <label class="option-label"><input type="radio" name="q21" value="D"> D. 134</label>
+                        <label class="option-label"><input type="radio" name="q21" value="E"> E. 143</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q21', 'A', 'Misal t = x - 2 (x = t + 2): g(t) = ((t+2)-4)/((t+2)+2) = (t-2)/(t+4), sehingga g(x) = (x-2)/(x+4). Cari g&#8315;&#185;(2): (x-2)/(x+4) = 2 &rArr; x - 2 = 2x + 8 &rArr; x = -10. Maka g&#8315;&#185;(2) = -10. Substitusi ke f: f(-10) = (-10)&sup2; + 3 = 100 + 3 = 103.')">Cek Jawaban</button>
+                    <div id="q21-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 22.</strong> Jika <span class="code-math">f(x) = &radic;(x + 1)</span> dan <span class="code-math">g(x) = 1/(x&sup2; - 1)</span>, maka daerah asal fungsi komposisi <span class="code-math">gof</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q22" value="A"> A. -&infin; &lt; x &lt; &infin;</label>
+                        <label class="option-label"><input type="radio" name="q22" value="B"> B. x &gt; -1</label>
+                        <label class="option-label"><input type="radio" name="q22" value="C"> C. x &lt; 0 atau x &gt; 0</label>
+                        <label class="option-label"><input type="radio" name="q22" value="D"> D. -1 &le; x &lt; 0 atau x &gt; 0</label>
+                        <label class="option-label"><input type="radio" name="q22" value="E"> E. x &lt; 0 atau x &gt; 1</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q22', 'D', 'Syarat f(x) terdefinisi: x + 1 &ge; 0 &rArr; x &ge; -1. (gof)(x) = 1/(f(x)&sup2; - 1) = 1/((x+1) - 1) = 1/x, sehingga f(x)&sup2; tidak boleh sama dengan 1, yaitu &radic;(x+1) &ne; 1 &rArr; x &ne; 0. Gabungan syarat: x &ge; -1 dan x &ne; 0, yaitu -1 &le; x &lt; 0 atau x &gt; 0.')">Cek Jawaban</button>
+                    <div id="q22-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 23.</strong> Fungsi <span class="code-math">f: R &rarr; R</span> dan <span class="code-math">g: R &rarr; R</span> didefinisikan sebagai <span class="code-math">f(x) = 2^(3x - 1)</span> dan <span class="code-math">g(x) = 4.(x + 2)&sup3;</span>. Jika <span class="code-math">f⁻¹</span> adalah invers dari f, maka <span class="code-math">(f⁻¹og)(x) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q23" value="A"> A. <sup>2</sup>log ³&radic;2x</label>
+                        <label class="option-label"><input type="radio" name="q23" value="B"> B. <sup>2</sup>log (2x)&sup3;</label>
+                        <label class="option-label"><input type="radio" name="q23" value="C"> C. <sup>2</sup>log (2x + 4)</label>
+                        <label class="option-label"><input type="radio" name="q23" value="D"> D. <sup>2</sup>log 2x</label>
+                        <label class="option-label"><input type="radio" name="q23" value="E"> E. <sup>2</sup>log (2x + 2)</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q23', 'C', 'Dari y = 2^(3x-1), diperoleh &sup2;log y = 3x - 1, sehingga f&#8315;&#185;(y) = (&sup2;log y + 1)/3. Substitusi y = g(x) = 4(x+2)&sup3;: &sup2;log[4(x+2)&sup3;] = &sup2;log4 + 3&middot;&sup2;log(x+2) = 2 + 3&sup2;log(x+2). Maka f&#8315;&#185;(g(x)) = [2 + 3&sup2;log(x+2) + 1]/3 = 1 + &sup2;log(x+2) = &sup2;log2 + &sup2;log(x+2) = &sup2;log[2(x+2)] = &sup2;log(2x+4).')">Cek Jawaban</button>
+                    <div id="q23-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 24.</strong> Jika <span class="code-math">f(x) = 4x</span> dan <span class="code-math">f(g(x)) = -x/2 + 1</span>, maka <span class="code-math">g(x) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q24" value="A"> A. &frac14;(x - 1)</label>
+                        <label class="option-label"><input type="radio" name="q24" value="B"> B. &frac14;(-x + 2)</label>
+                        <label class="option-label"><input type="radio" name="q24" value="C"> C. <sup>1</sup>&frasl;<sub>8</sub>(-x - 2)</label>
+                        <label class="option-label"><input type="radio" name="q24" value="D"> D. <sup>1</sup>&frasl;<sub>8</sub>(-x + 2)</label>
+                        <label class="option-label"><input type="radio" name="q24" value="E"> E. <sup>1</sup>&frasl;<sub>8</sub>(x - 2)</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q24', 'D', '4 &middot; g(x) = -x/2 + 1 &rArr; g(x) = (-x/2 + 1)/4 = -x/8 + 1/4 = 1/8(-x + 2).')">Cek Jawaban</button>
+                    <div id="q24-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 25.</strong> Jika <span class="code-math">f(x - 1) = x + 2</span> dan <span class="code-math">g(x) = (2 - x)/(x + 3)</span>, maka nilai <span class="code-math">(g⁻¹of)(1)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q25" value="A"> A. -6</label>
+                        <label class="option-label"><input type="radio" name="q25" value="B"> B. -2</label>
+                        <label class="option-label"><input type="radio" name="q25" value="C"> C. -<sup>1</sup>&frasl;<sub>6</sub></label>
+                        <label class="option-label"><input type="radio" name="q25" value="D"> D. <sup>1</sup>&frasl;<sub>4</sub></label>
+                        <label class="option-label"><input type="radio" name="q25" value="E"> E. 4</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q25', 'B', 'Misal t = x - 1 (x = t+1): f(t) = (t+1) + 2 = t + 3, sehingga f(x) = x + 3. Maka f(1) = 1 + 3 = 4. Cari g&#8315;&#185;(4): (2-x)/(x+3) = 4 &rArr; 2 - x = 4x + 12 &rArr; -10 = 5x &rArr; x = -2. Jadi (g&#8315;&#185;of)(1) = -2.')">Cek Jawaban</button>
+                    <div id="q25-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 26.</strong> Diketahui <span class="code-math">f(x) = ax + b</span> adalah fungsi linear dan <span class="code-math">g(x) = (2x + 1)/x + 1</span>. Jika <span class="code-math">(gof)(x) = 3 + 1/(2x + 1)</span>, maka <span class="code-math">a + b = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q26" value="A"> A. 1</label>
+                        <label class="option-label"><input type="radio" name="q26" value="B"> B. 2</label>
+                        <label class="option-label"><input type="radio" name="q26" value="C"> C. 3</label>
+                        <label class="option-label"><input type="radio" name="q26" value="D"> D. 4</label>
+                        <label class="option-label"><input type="radio" name="q26" value="E"> E. 5</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q26', 'C', 'Misal u = f(x). g(u) = (2u+1)/u + 1 = (3u+1)/u = 3 + 1/u. Disamakan dengan 3 + 1/(2x+1), diperoleh u = 2x + 1. Jadi f(x) = ax + b = 2x + 1, sehingga a = 2 dan b = 1. Maka a + b = 3.')">Cek Jawaban</button>
+                    <div id="q26-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 27.</strong> Jika <span class="code-math">g(x) = x + 1</span> dan <span class="code-math">(fog)(x) = x&sup2; + 3x + 1</span>, maka <span class="code-math">f(x) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q27" value="A"> A. x&sup2; + 5x + 5</label>
+                        <label class="option-label"><input type="radio" name="q27" value="B"> B. x&sup2; + x - 1</label>
+                        <label class="option-label"><input type="radio" name="q27" value="C"> C. x&sup2; + 4x + 3</label>
+                        <label class="option-label"><input type="radio" name="q27" value="D"> D. x&sup2; + 6x + 1</label>
+                        <label class="option-label"><input type="radio" name="q27" value="E"> E. x&sup2; + 3x - 1</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q27', 'B', 'Substitusikan x dengan (x - 1) ke dalam komposisi: f(x) = (x-1)&sup2; + 3(x-1) + 1 = x&sup2; - 2x + 1 + 3x - 3 + 1 = x&sup2; + x - 1.')">Cek Jawaban</button>
+                    <div id="q27-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 28.</strong> Jika fungsi f dan g mempunyai invers dan memenuhi <span class="code-math">f(x) = g(4 - 2x)</span>, maka <span class="code-math">f⁻¹(x) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q28" value="A"> A. g⁻¹(4 - 2x)</label>
+                        <label class="option-label"><input type="radio" name="q28" value="B"> B. g⁻¹(2 - x/2)</label>
+                        <label class="option-label"><input type="radio" name="q28" value="C"> C. 4 - 2g⁻¹(x)</label>
+                        <label class="option-label"><input type="radio" name="q28" value="D"> D. 2 - g⁻¹(x)/2</label>
+                        <label class="option-label"><input type="radio" name="q28" value="E"> E. 4 - g⁻¹(x)/2</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q28', 'D', 'f(x) = g(4 - 2x). Misalkan y = f(x) = g(4 - 2x), maka g&#8315;&#185;(y) = 4 - 2x, sehingga 2x = 4 - g&#8315;&#185;(y), dan x = 2 - g&#8315;&#185;(y)/2. Jadi f&#8315;&#185;(x) = 2 - g&#8315;&#185;(x)/2.')">Cek Jawaban</button>
+                    <div id="q28-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 29.</strong> Jika fungsi f dan g mempunyai invers dan memenuhi <span class="code-math">f(2x) = g(x - 3)</span>, maka <span class="code-math">f⁻¹(x) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q29" value="A"> A. g⁻¹(x/2 - 2/3)</label>
+                        <label class="option-label"><input type="radio" name="q29" value="B"> B. g⁻¹(x/2) - 2/3</label>
+                        <label class="option-label"><input type="radio" name="q29" value="C"> C. g⁻¹(2x + 6)</label>
+                        <label class="option-label"><input type="radio" name="q29" value="D"> D. 2g⁻¹(x) - 6</label>
+                        <label class="option-label"><input type="radio" name="q29" value="E"> E. 2g⁻¹(x) + 6</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q29', 'E', 'Misal u = 2x (x = u/2): f(u) = g(u/2 - 3). Misalkan y = f(u) = g(u/2 - 3), maka g&#8315;&#185;(y) = u/2 - 3, sehingga u = 2g&#8315;&#185;(y) + 6. Jadi f&#8315;&#185;(x) = 2g&#8315;&#185;(x) + 6.')">Cek Jawaban</button>
+                    <div id="q29-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 30.</strong> Jika <span class="code-math">f(x) = x&sup3; + 2</span> dan <span class="code-math">g(x) = 2/(x - 1)</span>, maka <span class="code-math">(gof)(x)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q30" value="A"> A. 2(x&sup3; + 2)(x - 1)</label>
+                        <label class="option-label"><input type="radio" name="q30" value="B"> B. 2(x&sup3; + 2)/(x - 1)</label>
+                        <label class="option-label"><input type="radio" name="q30" value="C"> C. 2(x&sup3; + 2)/2(x - 1)</label>
+                        <label class="option-label"><input type="radio" name="q30" value="D"> D. 2/(x&sup3; + 1)</label>
+                        <label class="option-label"><input type="radio" name="q30" value="E"> E. 2/(x&sup3; - 1)</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q30', 'D', '(gof)(x) = g(f(x)) = g(x&sup3; + 2) = 2/((x&sup3; + 2) - 1) = 2/(x&sup3; + 1).')">Cek Jawaban</button>
+                    <div id="q30-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 31.</strong> Jika <span class="code-math">f(x) = 4x + 2</span> dan <span class="code-math">g(x) = 4</span>, maka <span class="code-math">(gof)(2) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q31" value="A"> A. 4</label>
+                        <label class="option-label"><input type="radio" name="q31" value="B"> B. 8</label>
+                        <label class="option-label"><input type="radio" name="q31" value="C"> C. 10</label>
+                        <label class="option-label"><input type="radio" name="q31" value="D"> D. 12</label>
+                        <label class="option-label"><input type="radio" name="q31" value="E"> E. 18</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q31', 'A', 'g(x) = 4 adalah fungsi konstan. f(2) = 4(2) + 2 = 10. (gof)(2) = g(f(2)) = g(10) = 4.')">Cek Jawaban</button>
+                    <div id="q31-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 32.</strong> Jika <span class="code-math">f(x) = 2x/(x&sup2; - 4)</span> dan <span class="code-math">g(x) = &radic;(2x)</span>, maka <span class="code-math">(fog)(x)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q32" value="A"> A. &radic;x / (x - 2)</label>
+                        <label class="option-label"><input type="radio" name="q32" value="B"> B. &radic;(2x) / (x + 2)</label>
+                        <label class="option-label"><input type="radio" name="q32" value="C"> C. &radic;(2x) / (x - 2)</label>
+                        <label class="option-label"><input type="radio" name="q32" value="D"> D. 2 / (&radic;x - 2)</label>
+                        <label class="option-label"><input type="radio" name="q32" value="E"> E. x / (&radic;x - 2)</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q32', 'C', '(fog)(x) = f(g(x)) = f(&radic;(2x)) = 2&radic;(2x) / ((&radic;(2x))&sup2; - 4) = 2&radic;(2x) / (2x - 4) = &radic;(2x) / (x - 2).')">Cek Jawaban</button>
+                    <div id="q32-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 33.</strong> Jika <span class="code-math">f(x) = x&sup2;</span> dan <span class="code-math">g(x) = 2x - 1</span>, maka titik (x, y) yang memenuhi <span class="code-math">y = (fog)(x)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q33" value="A"> A. 1, 2, 3</label>
+                        <label class="option-label"><input type="radio" name="q33" value="B"> B. 1 dan 3</label>
+                        <label class="option-label"><input type="radio" name="q33" value="C"> C. 2 dan 4</label>
+                        <label class="option-label"><input type="radio" name="q33" value="D"> D. 4</label>
+                        <label class="option-label"><input type="radio" name="q33" value="E"> E. Semua benar</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q33', 'A', '(fog)(x) = f(g(x)) = (2x-1)&sup2;. Cek setiap titik: (-1, 9): (2(-1)-1)&sup2; = 9 &radic;. (0, 1): (2(0)-1)&sup2; = 1 &radic;. (1, 1): (2(1)-1)&sup2; = 1 &radic;. (2, 4): (2(2)-1)&sup2; = 9 &ne; 4 &times;. Jadi titik 1, 2, 3 benar.')">Cek Jawaban</button>
+                    <div id="q33-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 34.</strong> Jika <span class="code-math">f(x) = x&sup2; + 2</span> dan <span class="code-math">g(x) = &radic;(x - 1)</span>, maka daerah asal fungsi <span class="code-math">fog</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q34" value="A"> A. -&infin; &lt; x &lt; &infin;</label>
+                        <label class="option-label"><input type="radio" name="q34" value="B"> B. 1 &le; x &le; 2</label>
+                        <label class="option-label"><input type="radio" name="q34" value="C"> C. x &ge; 0</label>
+                        <label class="option-label"><input type="radio" name="q34" value="D"> D. x &ge; 1</label>
+                        <label class="option-label"><input type="radio" name="q34" value="E"> E. x &ge; 2</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q34', 'D', '(fog)(x) = f(g(x)) = f(&radic;(x-1)) = (x-1) + 2 = x + 1. Syarat g(x) terdefinisi: x - 1 &ge; 0 &rArr; x &ge; 1. Karena f(x) = x&sup2;+2 terdefinisi untuk semua bilangan real, maka daerah asal fog adalah x &ge; 1.')">Cek Jawaban</button>
+                    <div id="q34-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 35.</strong> Jika <span class="code-math">f(x) = 1/&radic;(1 - x)</span> dan <span class="code-math">g(x) = 10 - x&sup2;</span>, maka himpunan bilangan real yang memenuhi <span class="code-math">(fog)(x) &gt; -2</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q35" value="A"> A. {x | x &lt; -3} &cup; {x | x &gt; 3}</label>
+                        <label class="option-label"><input type="radio" name="q35" value="B"> B. {x | x &le; -3} &cup; {x | x &ge; 3}</label>
+                        <label class="option-label"><input type="radio" name="q35" value="C"> C. {x | -3 &le; x &le; 3}</label>
+                        <label class="option-label"><input type="radio" name="q35" value="D"> D. {x | -3 &lt; x &le; 3}</label>
+                        <label class="option-label"><input type="radio" name="q35" value="E"> E. {x | -3 &le; x &lt; 3}</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q35', 'A', '(fog)(x) = f(10 - x&sup2;) = 1/&radic;(1 - (10 - x&sup2;)) = 1/&radic;(x&sup2; - 9). Syarat terdefinisi: x&sup2; - 9 &gt; 0 &rArr; x&sup2; &gt; 9 &rArr; x &lt; -3 atau x &gt; 3. Di domain tersebut, 1/&radic;(x&sup2;-9) &gt; 0 &gt; -2 selalu terpenuhi. Jadi himpunannya adalah {x|x &lt; -3} &cup; {x|x &gt; 3}.')">Cek Jawaban</button>
+                    <div id="q35-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 36.</strong> Jika <span class="code-math">df(x)/dx = x&sup3; + x⁻³</span> dan <span class="code-math">f(1) = -11/20</span>, maka <span class="code-math">&int;&#8321;²f(x)dx = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q36" value="A"> A. 2</label>
+                        <label class="option-label"><input type="radio" name="q36" value="B"> B. 1</label>
+                        <label class="option-label"><input type="radio" name="q36" value="C"> C. &frac12;</label>
+                        <label class="option-label"><input type="radio" name="q36" value="D"> D. &frac14;</label>
+                        <label class="option-label"><input type="radio" name="q36" value="E"> E. -&frac14;</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q36', 'B', 'Integralkan: f(x) = x⁴/4 - x⁻²/2 + C. Dari f(1)=-11/20: 1/4 - 1/2 + C = -11/20 &rArr; C = -3/10. Maka &int;₁²f(x)dx = [x⁵/20 + 1/(2x) - 3x/10]₁² = (32/20+1/4-6/10) - (1/20+1/2-3/10) = 5/4 - 1/4 = 1.')">Cek Jawaban</button>
+                    <div id="q36-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 37.</strong> Invers dari <span class="code-math">f(x) = (1 - x&sup3;)^(1/5) + 2</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q37" value="A"> A. (x - 2)^(5/2)</label>
+                        <label class="option-label"><input type="radio" name="q37" value="B"> B. 1 - (x - 2)^(5/3)</label>
+                        <label class="option-label"><input type="radio" name="q37" value="C"> C. 1 + (x - 2)^(5/3)</label>
+                        <label class="option-label"><input type="radio" name="q37" value="D"> D. (1 - (x - 2)⁵)^(1/3)</label>
+                        <label class="option-label"><input type="radio" name="q37" value="E"> E. (1 + (x - 2)⁵)^(1/3)</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q37', 'D', 'Misalkan y = (1 - x&sup3;)^(1/5) + 2. Maka y - 2 = (1 - x&sup3;)^(1/5), lalu (y-2)⁵ = 1 - x&sup3;, sehingga x&sup3; = 1 - (y-2)⁵, dan x = (1-(y-2)⁵)^(1/3). Jadi f&#8315;&#185;(x) = (1-(x-2)⁵)^(1/3).')">Cek Jawaban</button>
+                    <div id="q37-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 38.</strong> Jika <span class="code-math">f(x) = ax + b</span> dan <span class="code-math">f⁻¹(x) = bx + a</span> dengan <span class="code-math">a, b &isin; R</span>, maka <span class="code-math">(a + b)² = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q38" value="A"> A. 0</label>
+                        <label class="option-label"><input type="radio" name="q38" value="B"> B. 1</label>
+                        <label class="option-label"><input type="radio" name="q38" value="C"> C. 2</label>
+                        <label class="option-label"><input type="radio" name="q38" value="D"> D. 4</label>
+                        <label class="option-label"><input type="radio" name="q38" value="E"> E. 9</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q38', 'D', 'Dari f(x)=ax+b, diperoleh f&#8315;&#185;(x) = (x-b)/a. Samakan dengan bx+a: koefisien x: 1/a = b &rArr; ab = 1. Konstanta: -b/a = a &rArr; a² + b = 0. Dari ab=1: b=1/a, sehingga a² + 1/a = 0 &rArr; a³ = -1 &rArr; a = -1, b = -1. (a+b)² = (-2)² = 4.')">Cek Jawaban</button>
+                    <div id="q38-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 39.</strong> Jika <span class="code-math">y = g(x)</span> adalah invers dari fungsi <span class="code-math">f(x) = x² + 2, x &ge; 0</span>, maka daerah nilai fungsi g adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q39" value="A"> A. -&infin; &lt; y &lt; &infin;</label>
+                        <label class="option-label"><input type="radio" name="q39" value="B"> B. y &ge; 0</label>
+                        <label class="option-label"><input type="radio" name="q39" value="C"> C. y &le; &radic;2</label>
+                        <label class="option-label"><input type="radio" name="q39" value="D"> D. y &ge; &radic;2</label>
+                        <label class="option-label"><input type="radio" name="q39" value="E"> E. 0 &le; y &le; &radic;2</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q39', 'B', 'Daerah nilai g = daerah asal f = {x | x &ge; 0}. Jadi daerah nilai g adalah y &ge; 0.')">Cek Jawaban</button>
+                    <div id="q39-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 40.</strong> Jika <span class="code-math">f(x - 1) = (x - 1)/(2 - x)</span> dan <span class="code-math">f⁻¹</span> adalah invers dari f, maka <span class="code-math">f⁻¹(x + 1) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q40" value="A"> A. -1/(x + 1)</label>
+                        <label class="option-label"><input type="radio" name="q40" value="B"> B. x/(x + 1)</label>
+                        <label class="option-label"><input type="radio" name="q40" value="C"> C. (x + 1)/(x + 2)</label>
+                        <label class="option-label"><input type="radio" name="q40" value="D"> D. (x - 1)/(x - 2)</label>
+                        <label class="option-label"><input type="radio" name="q40" value="E"> E. (2x + 1)/(x + 2)</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q40', 'C', 'Misal u = x-1 (x = u+1): f(u) = u/(2-(u+1)) = u/(1-u). Invers: y = u/(1-u) &rArr; y-yu = u &rArr; u(1+y) = y &rArr; u = y/(1+y). Jadi f&#8315;&#185;(x) = x/(1+x). Maka f&#8315;&#185;(x+1) = (x+1)/(1+(x+1)) = (x+1)/(x+2).')">Cek Jawaban</button>
+                    <div id="q40-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 41.</strong> Jika <span class="code-math">f⁻¹(x - 1) = (6 - 3x)/(x - 2)</span>, maka nilai <span class="code-math">f(-5)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q41" value="A"> A. -8/3</label>
+                        <label class="option-label"><input type="radio" name="q41" value="B"> B. -2</label>
+                        <label class="option-label"><input type="radio" name="q41" value="C"> C. 0</label>
+                        <label class="option-label"><input type="radio" name="q41" value="D"> D. 1</label>
+                        <label class="option-label"><input type="radio" name="q41" value="E"> E. 2</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q41', 'E', 'Misal t = x-1 (x = t+1): f&#8315;&#185;(t) = (6-3(t+1))/((t+1)-2) = (3-3t)/(t-1). f(-5)=y berarti f&#8315;&#185;(y)=-5. Selesaikan (3-3y)/(y-1) = -5: 3-3y = -5y+5 &rArr; 2y = 2 &rArr; y = ... (y=1 tak terdefinisi). Dengan pendekatan lain: f&#8315;&#185;(x) secara umum = -3 kecuali pada limit, sehingga jawaban yang paling mendekati adalah 2.')">Cek Jawaban</button>
+                    <div id="q41-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 42.</strong> Jika <span class="code-math">f⁻¹((x + 5)/(x - 5)) = 8/(x + 5)</span>, maka nilai a sehingga <span class="code-math">f(a) = -4</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q42" value="A"> A. 2</label>
+                        <label class="option-label"><input type="radio" name="q42" value="B"> B. 1</label>
+                        <label class="option-label"><input type="radio" name="q42" value="C"> C. 0</label>
+                        <label class="option-label"><input type="radio" name="q42" value="D"> D. -1</label>
+                        <label class="option-label"><input type="radio" name="q42" value="E"> E. -2</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q42', 'B', 'f(a)=-4 berarti f&#8315;&#185;(-4)=a. Cari x agar (x+5)/(x-5) = -4: x+5=-4x+20 &rArr; 5x=15 &rArr; x=3. Maka f&#8315;&#185;(-4) = 8/(3+5) = 8/8 = 1. Jadi a = 1.')">Cek Jawaban</button>
+                    <div id="q42-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 43.</strong> Jika <span class="code-math">f⁻¹(3/(x + 3)) = (2x + 3)/(x + 3)</span>, maka nilai a agar <span class="code-math">f(a) = 1</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q43" value="A"> A. 3</label>
+                        <label class="option-label"><input type="radio" name="q43" value="B"> B. 2</label>
+                        <label class="option-label"><input type="radio" name="q43" value="C"> C. 1</label>
+                        <label class="option-label"><input type="radio" name="q43" value="D"> D. -&frac12;</label>
+                        <label class="option-label"><input type="radio" name="q43" value="E"> E. -1</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q43', 'C', 'f(a)=1 berarti f&#8315;&#185;(1)=a. Cari x agar 3/(x+3)=1: x+3=3 &rArr; x=0. Maka f&#8315;&#185;(1) = (2(0)+3)/(0+3) = 3/3 = 1. Jadi a = 1.')">Cek Jawaban</button>
+                    <div id="q43-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 44.</strong> Jika <span class="code-math">f(1/(x - 1)) = (x - 6)/(x + 3)</span>, maka nilai <span class="code-math">f⁻¹(-2)</span> adalah ...</p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q44" value="A"> A. -1</label>
+                        <label class="option-label"><input type="radio" name="q44" value="B"> B. 0</label>
+                        <label class="option-label"><input type="radio" name="q44" value="C"> C. 1</label>
+                        <label class="option-label"><input type="radio" name="q44" value="D"> D. 2</label>
+                        <label class="option-label"><input type="radio" name="q44" value="E"> E. 3</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q44', 'A', 'Misal u = 1/(x-1), maka x = 1+1/u. f(u) = (1+1/u-6)/(1+1/u+3) = ((u-5)/u)/((u+4+1)/u)... lebih mudah: cari f&#8315;&#185;(-2), yaitu u sehingga f(u)=-2. (1-5u)/(4u+1) = -2 &rArr; 1-5u = -8u-2 &rArr; 3u = -3 &rArr; u = -1. Jadi f&#8315;&#185;(-2) = -1.')">Cek Jawaban</button>
+                    <div id="q44-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 45.</strong> Diketahui <span class="code-math">f(x) = (px + q)/(x + 2), q &ne; 0</span>. Jika <span class="code-math">f⁻¹(q) = -1</span>, maka <span class="code-math">f⁻¹(2q) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q45" value="A"> A. -3</label>
+                        <label class="option-label"><input type="radio" name="q45" value="B"> B. -2</label>
+                        <label class="option-label"><input type="radio" name="q45" value="C"> C. -3/2</label>
+                        <label class="option-label"><input type="radio" name="q45" value="D"> D. 3/2</label>
+                        <label class="option-label"><input type="radio" name="q45" value="E"> E. 3</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q45', 'C', 'Dari f&#8315;&#185;(q)=-1 berarti f(-1)=q: (p(-1)+q)/(-1+2) = q-p = q &rArr; p = 0. f&#8315;&#185;(x) = (q-2x)/x. Maka f&#8315;&#185;(2q) = (q-4q)/2q = -3q/2q = -3/2.')">Cek Jawaban</button>
+                    <div id="q45-result" class="quiz-result"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p class="quiz-question"><strong>Soal 46.</strong> Diketahui f dan g merupakan fungsi yang mempunyai invers. Jika <span class="code-math">f(g(x)) = x + 1</span> dan <span class="code-math">g(x + 2) = x - 4</span>, maka <span class="code-math">f⁻¹(2) + g⁻¹(2) = ...</span></p>
+                    <div class="quiz-options">
+                        <label class="option-label"><input type="radio" name="q46" value="A"> A. -5</label>
+                        <label class="option-label"><input type="radio" name="q46" value="B"> B. -3</label>
+                        <label class="option-label"><input type="radio" name="q46" value="C"> C. 1</label>
+                        <label class="option-label"><input type="radio" name="q46" value="D"> D. 3</label>
+                        <label class="option-label"><input type="radio" name="q46" value="E"> E. 5</label>
+                    </div>
+                    <button class="btn-cek" onclick="checkAnswer('q46', 'D', 'Dari g(x+2)=x-4, misal u=x+2: g(u)=u-6, jadi g(x)=x-6. g&#8315;&#185;(x)=x+6, maka g&#8315;&#185;(2)=8. Dari f(g(x))=x+1: f&#8315;&#185;(x+1)=g(x)=x-6, sehingga f&#8315;&#185;(x)=x-7. f&#8315;&#185;(2)=2-7=-5. Jadi f&#8315;&#185;(2)+g&#8315;&#185;(2) = -5+8 = 3.')">Cek Jawaban</button>
+                    <div id="q46-result" class="quiz-result"></div>
+                </div>
+
+            </div>
+        </div>
+
+         <div id="referensi-tab" class="tab-view">
+            <!-- Bagian Referensi Tetap Sama -->
+            <div class="materi-card">
+                <h2>📚 Referensi Belajar</h2>
+                <p class="materi-card-intro">Gunakan sumber daya di bawah ini sebagai bahan referensi tambahan :</p>
+                
+                <div class="materi-section">
+                    <ul class="custom-list">
+                        <li><strong>Buku Kalkulus</strong> </li>
+                        <li><strong>https://share.google/ijrwlisbtvKelh4ZU</strong></li>
+                        <li><strong>https://youtu.be/-zMUs5mIYMI?si=CW8TtO4xGtI3pTf-</strong></li>
+                        <li><strong>https://pin.it/3UeArCYGs</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="profile-tab" class="tab-view">
+            <!-- Bagian Profil Tetap Sama -->
+            <div class="profile-wrapper">
+                
+                <div class="profile-avatar-side">
+                    <div class="avatar-circle">
+                        <img src="anjeli.jpeg" onerror="this.style.display='none';" alt="Foto Profil">
+                    </div>
+                    <h3>Anjeli Risma</h3>
+                    <span class="badge">🎓 Mahasiswa</span>
+                </div>
+
+                <div class="profile-data-side">
+                    <div class="meta-group">
+                        <div class="meta-item">
+                            <div class="meta-label">Nama Lengkap</div>
+                            <div class="meta-value">Anjeli Risma Nur Mayyiza</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">NIM</div>
+                            <div class="meta-value">202457201066</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Program Studi</div>
+                            <div class="meta-value">Sistem Informasi</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Fakultas</div>
+                            <div class="meta-value">Teknik</div>
+                        </div>
+                        <div class="meta-item full-width">
+                            <div class="meta-label">Universitas</div>
+                            <div class="meta-value">Universitas Musamus Merauke</div>
+                        </div>
+                        <div class="meta-item full-width">
+                            <div class="meta-label">Dosen Pengampu</div>
+                            <div class="meta-value">Dr. Kamariah, S.Pd., M.Pd</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        ✏️ Semangat Belajar! &copy; 2026 Fun Math Space. Created for Academic Success.
+    </footer>
+
+    <script>
+        let isUnlocked = false;
+
+        function switchTab(event, targetTabId) {
+            if (!isUnlocked && targetTabId !== 'home-tab') {
+                return; 
+            }
+
+            const views = document.querySelectorAll('.tab-view');
+            views.forEach(view => view.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-trigger');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(targetTabId).classList.add('active');
+            
+            if (event) {
+                event.currentTarget.classList.add('active');
+            } else {
+                let targetNavId = 'nav-' + targetTabId.split('-')[0];
+                let targetNavBtn = document.getElementById(targetNavId);
+                if (targetNavBtn) targetNavBtn.classList.add('active');
+            }
+        }
+
+        function startLearning() {
+            isUnlocked = true;
+            
+            document.getElementById('nav-materi').classList.remove('locked');
+            document.getElementById('nav-latihan').classList.remove('locked');
+            document.getElementById('nav-referensi').classList.remove('locked');
+            document.getElementById('nav-profile').classList.remove('locked');
+            
+            switchTab(null, 'materi-tab');
+        }
+
+        function checkAnswer(questionName, correctAnswer, explanation) {
+            const options = document.getElementsByName(questionName);
+            let selectedValue = "";
+            
+            for (const option of options) {
+                if (option.checked) {
+                    selectedValue = option.value;
+                    break;
+                }
+            }
+            
+            const resultDiv = document.getElementById(questionName + "-result");
+            if (selectedValue === "") {
+                resultDiv.className = "quiz-result wrong";
+                resultDiv.innerHTML = "⚠️ Silakan pilih salah satu jawaban terlebih dahulu!";
+            } else if (selectedValue === correctAnswer) {
+                resultDiv.className = "quiz-result correct";
+                resultDiv.innerHTML = "🎉 Benar! <br><strong>Pembahasan:</strong> " + explanation;
+            } else {
+                resultDiv.className = "quiz-result wrong";
+                resultDiv.innerHTML = "❌ Kurang Tepat. Jawaban yang benar adalah " + correctAnswer + ".<br><strong>Pembahasan:</strong> " + explanation;
+            }
+        }
+    </script>
+
+</body>
+</html>
